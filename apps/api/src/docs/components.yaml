@@ -1,0 +1,748 @@
+# Shared OpenAPI components for the Specly API.
+# Picked up by swagger-jsdoc together with the @openapi blocks in src/routes.
+# Mirrors the Zod schemas in @specly/shared and the controller response shapes.
+
+components:
+  headers:
+    XRequestId:
+      description: Request ID for log correlation. Echoes a valid incoming `X-Request-Id` (1-64 word characters or `-`), otherwise a generated UUID.
+      schema:
+        type: string
+    RateLimit:
+      description: IETF draft-7 rate limit state, e.g. `limit=30, remaining=29, reset=60`.
+      schema:
+        type: string
+    RateLimitPolicy:
+      description: IETF draft-7 rate limit policy, e.g. `30;w=60`.
+      schema:
+        type: string
+
+  responses:
+    BadRequest:
+      description: The body is invalid JSON, fails validation, or the source/options are unusable.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            validation:
+              value:
+                error:
+                  code: VALIDATION_ERROR
+                  message: "source.url: URL must start with http:// or https://"
+                  details:
+                    issues:
+                      - path: source.url
+                        message: URL must start with http:// or https://
+            invalidJson:
+              value:
+                error:
+                  code: INVALID_JSON
+                  message: Request body is not valid JSON.
+    PayloadTooLarge:
+      description: The request body exceeds the limit (`PAYLOAD_TOO_LARGE`), or the fetched document is too large (`RESPONSE_TOO_LARGE`).
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    UnprocessableSpecification:
+      description: The URL was blocked or could not be resolved, or the document is not a usable OpenAPI/Swagger specification.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            blocked:
+              value:
+                error:
+                  code: BLOCKED_ADDRESS
+                  message: This address is not allowed.
+                  hint: Use the Specly CLI for specs served on localhost or a private network.
+                  details:
+                    reason: private
+            parse:
+              value:
+                error:
+                  code: PARSE_ERROR
+                  message: The document is not valid JSON or YAML.
+    RateLimited:
+      description: Too many requests. A global limit applies to every route; conversion routes have a tighter per-minute limit.
+      headers:
+        Retry-After:
+          description: Seconds until the window resets.
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error:
+              code: RATE_LIMITED
+              message: Too many conversions. Please wait a minute and try again.
+    InternalError:
+      description: Unexpected failure while processing the request.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    UpstreamError:
+      description: The remote server returned an error, could not be reached, or redirected too many times.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    UpstreamTimeout:
+      description: The remote server did not respond in time.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+
+  schemas:
+    # ------------------------------- Errors -------------------------------
+    ErrorCode:
+      type: string
+      description: Stable machine-readable error code.
+      enum:
+        - INVALID_SOURCE
+        - INVALID_URL
+        - UNSUPPORTED_PROTOCOL
+        - BLOCKED_ADDRESS
+        - DNS_LOOKUP_FAILED
+        - FETCH_FAILED
+        - FETCH_TIMEOUT
+        - HTTP_ERROR
+        - RESPONSE_TOO_LARGE
+        - TOO_MANY_REDIRECTS
+        - FILE_NOT_FOUND
+        - FILE_ACCESS_DENIED
+        - DISCOVERY_FAILED
+        - PARSE_ERROR
+        - INVALID_SPECIFICATION
+        - UNSUPPORTED_VERSION
+        - REF_RESOLUTION_FAILED
+        - NO_ENDPOINTS
+        - INVALID_OPTIONS
+        - GENERATION_FAILED
+        - VALIDATION_ERROR
+        - INVALID_JSON
+        - PAYLOAD_TOO_LARGE
+        - RATE_LIMITED
+        - NOT_FOUND
+        - INTERNAL_ERROR
+    ErrorBody:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          $ref: "#/components/schemas/ErrorCode"
+        message:
+          type: string
+        hint:
+          type: string
+          description: Suggested fix, when one is known.
+        details:
+          description: "Structured context. For `VALIDATION_ERROR`: `{ issues: [{ path, message }] }`."
+        requestId:
+          type: string
+          description: Matches the `X-Request-Id` response header.
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          $ref: "#/components/schemas/ErrorBody"
+
+    # ------------------------------- System -------------------------------
+    HealthResponse:
+      type: object
+      required: [status, version, uptimeSeconds]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+        version:
+          type: string
+          example: 0.1.0
+        uptimeSeconds:
+          type: integer
+          minimum: 0
+
+    # ------------------------------- Inputs -------------------------------
+    HttpMethod:
+      type: string
+      enum: [GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD, TRACE]
+    OutputFormat:
+      type: string
+      enum: [postman, bruno]
+    UrlSource:
+      type: object
+      required: [type, url]
+      properties:
+        type:
+          type: string
+          enum: [url]
+        url:
+          type: string
+          maxLength: 2048
+          description: A raw JSON/YAML spec, or a Swagger UI / Redoc page. Must start with http:// or https://.
+          example: https://petstore3.swagger.io/
+    DocumentSource:
+      type: object
+      required: [type, content]
+      properties:
+        type:
+          type: string
+          enum: [document]
+        content:
+          description: The specification as raw JSON/YAML text or as an already-parsed object.
+          oneOf:
+            - type: string
+              minLength: 2
+            - type: object
+              additionalProperties: true
+        baseUrl:
+          type: string
+          format: uri
+          description: Used to resolve relative server URLs and external `$ref`s.
+    SpecificationSource:
+      description: Where to load the specification from. Local file sources are not accepted over HTTP.
+      oneOf:
+        - $ref: "#/components/schemas/UrlSource"
+        - $ref: "#/components/schemas/DocumentSource"
+      discriminator:
+        propertyName: type
+        mapping:
+          url: "#/components/schemas/UrlSource"
+          document: "#/components/schemas/DocumentSource"
+    AuthConfiguration:
+      type: object
+      description: |
+        Authentication applied to generated requests.
+        - `inherit` (default): use the security schemes documented in the spec
+        - `none`: no auth
+        - `bearer`: optional `token`
+        - `basic`: optional `username` / `password`
+        - `apiKey`: required `name` and `in` (`header` or `query`), optional `value`
+      required: [type]
+      properties:
+        type:
+          type: string
+          enum: [inherit, none, bearer, basic, apiKey]
+        token:
+          type: string
+          maxLength: 4096
+          description: bearer only.
+        username:
+          type: string
+          maxLength: 512
+          description: basic only.
+        password:
+          type: string
+          maxLength: 512
+          description: basic only.
+        name:
+          type: string
+          minLength: 1
+          maxLength: 256
+          description: apiKey only (required).
+        in:
+          type: string
+          enum: [header, query]
+          description: apiKey only (required).
+        value:
+          type: string
+          maxLength: 4096
+          description: apiKey only.
+    ConversionOptions:
+      type: object
+      additionalProperties: false
+      description: All fields are optional. Unknown fields are rejected.
+      properties:
+        collectionName:
+          type: string
+          maxLength: 200
+          description: Defaults to the API title.
+        collectionDescription:
+          type: string
+          maxLength: 20000
+          description: Defaults to the API description.
+        groupBy:
+          type: string
+          enum: [tag, path, none]
+          default: tag
+          description: How endpoints are organised into folders.
+        splitByService:
+          type: boolean
+          default: false
+          description: Emit one collection per service instead of a single collection.
+        includeDeprecated:
+          type: boolean
+          default: true
+        includeRequestExamples:
+          type: boolean
+          default: true
+          description: Pre-fill request bodies and parameters with examples.
+        includeResponseExamples:
+          type: boolean
+          default: true
+          description: Attach documented response examples (Postman saved responses / Bruno docs).
+        includeDescriptions:
+          type: boolean
+          default: true
+        baseUrl:
+          type: string
+          maxLength: 2048
+          description: Overrides the `baseUrl` variable (defaults to the first server URL).
+        variables:
+          type: object
+          description: Extra collection / environment variables. Names may contain letters, digits, `_`, `-` and `.`.
+          additionalProperties:
+            type: string
+            maxLength: 4096
+          example:
+            token: my-token
+        auth:
+          $ref: "#/components/schemas/AuthConfiguration"
+        methods:
+          type: array
+          maxItems: 8
+          description: Only include these HTTP methods.
+          items:
+            $ref: "#/components/schemas/HttpMethod"
+        services:
+          type: array
+          maxItems: 1000
+          description: Only include these services (by name or slug).
+          items:
+            type: string
+            maxLength: 200
+        endpointIds:
+          type: array
+          maxItems: 20000
+          description: Only include these endpoints, e.g. `get /pets/{id}`.
+          items:
+            type: string
+            maxLength: 2048
+        environmentName:
+          type: string
+          minLength: 1
+          maxLength: 100
+          default: Default
+          description: "Bruno: name of the generated environment."
+    DiscoverRequest:
+      type: object
+      required: [url]
+      properties:
+        url:
+          type: string
+          maxLength: 2048
+          description: Must start with http:// or https://.
+          example: https://petstore3.swagger.io/
+    AnalyzeRequest:
+      type: object
+      required: [source]
+      properties:
+        source:
+          $ref: "#/components/schemas/SpecificationSource"
+        options:
+          $ref: "#/components/schemas/ConversionOptions"
+    GenerateRequest:
+      type: object
+      required: [source, formats]
+      properties:
+        source:
+          $ref: "#/components/schemas/SpecificationSource"
+        formats:
+          type: array
+          minItems: 1
+          maxItems: 2
+          items:
+            $ref: "#/components/schemas/OutputFormat"
+        options:
+          $ref: "#/components/schemas/ConversionOptions"
+
+    # ------------------------------ Outputs -------------------------------
+    SpecVersion:
+      type: string
+      enum: [swagger-2.0, openapi-3.0, openapi-3.1]
+    DiscoveryResult:
+      type: object
+      required: [strategy, candidates, format]
+      properties:
+        specUrl:
+          type: string
+          description: URL the spec was loaded from. Absent for inline documents.
+        strategy:
+          type: string
+          enum: [direct, swagger-ui-config, swagger-ui-inline, redoc, common-path, document, file]
+          description: How the specification was located.
+        candidates:
+          type: array
+          description: Other specs advertised by Swagger UI (`urls` configuration).
+          items:
+            type: object
+            required: [url]
+            properties:
+              name:
+                type: string
+              url:
+                type: string
+        format:
+          type: string
+          enum: [json, yaml]
+    ApiMetadata:
+      type: object
+      required: [title, version, specVersion, rawSpecVersion]
+      properties:
+        title:
+          type: string
+        version:
+          type: string
+        description:
+          type: string
+        specVersion:
+          $ref: "#/components/schemas/SpecVersion"
+        rawSpecVersion:
+          type: string
+          description: Raw `openapi` / `swagger` field value.
+          example: 3.0.3
+        termsOfService:
+          type: string
+        contact:
+          type: object
+          properties:
+            name: { type: string }
+            email: { type: string }
+            url: { type: string }
+        license:
+          type: object
+          properties:
+            name: { type: string }
+            url: { type: string }
+        sourceUrl:
+          type: string
+    DiscoverResponse:
+      type: object
+      required: [discovery, metadata, endpoints]
+      properties:
+        discovery:
+          $ref: "#/components/schemas/DiscoveryResult"
+        metadata:
+          type: object
+          required: [title, version, specVersion, rawSpecVersion]
+          properties:
+            title: { type: string }
+            version: { type: string }
+            specVersion:
+              $ref: "#/components/schemas/SpecVersion"
+            rawSpecVersion: { type: string }
+        endpoints:
+          type: integer
+          minimum: 0
+          description: Total number of operations in the spec.
+    ConversionStatistics:
+      type: object
+      required: [totalEndpoints, totalServices, deprecatedEndpoints, methods, excludedEndpoints, securitySchemes]
+      properties:
+        totalEndpoints: { type: integer }
+        totalServices: { type: integer }
+        deprecatedEndpoints: { type: integer }
+        methods:
+          type: object
+          description: Endpoint count per HTTP method.
+          additionalProperties: { type: integer }
+          example: { GET: 12, POST: 4 }
+        excludedEndpoints:
+          type: integer
+          description: Endpoints present in the spec but removed by filters.
+        securitySchemes: { type: integer }
+    ConversionWarning:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          enum:
+            - MISSING_OPERATION_ID
+            - UNRESOLVED_REF
+            - CIRCULAR_REF
+            - UNKNOWN_SECURITY_SCHEME
+            - UNSUPPORTED_AUTH
+            - INVALID_OPERATION
+            - DUPLICATE_OPERATION_ID
+            - RELATIVE_SERVER_URL
+            - NO_SERVERS
+        message:
+          type: string
+        pointer:
+          type: string
+          description: Location of the problem, e.g. `paths./users.get`.
+    ServerDefinition:
+      type: object
+      required: [url, template, variables]
+      properties:
+        url:
+          type: string
+          description: URL with variables substituted by their defaults.
+        template:
+          type: string
+          example: "https://{region}.api.example.com"
+        description:
+          type: string
+        variables:
+          type: array
+          items:
+            type: object
+            required: [name, default]
+            properties:
+              name: { type: string }
+              default: { type: string }
+              enum:
+                type: array
+                items: { type: string }
+              description: { type: string }
+    AuthenticationDefinition:
+      type: object
+      required: [key, type]
+      properties:
+        key:
+          type: string
+          description: Scheme key in `securitySchemes` / `securityDefinitions`.
+        type:
+          type: string
+          enum: [bearer, basic, apiKey, oauth2, openIdConnect, digest, unsupported]
+        description: { type: string }
+        in:
+          type: string
+          enum: [header, query, cookie]
+        name: { type: string }
+        scheme: { type: string }
+        bearerFormat: { type: string }
+        flows:
+          type: array
+          items:
+            type: object
+            required: [type, scopes]
+            properties:
+              type:
+                type: string
+                enum: [authorizationCode, implicit, password, clientCredentials]
+              authorizationUrl: { type: string }
+              tokenUrl: { type: string }
+              refreshUrl: { type: string }
+              scopes:
+                type: object
+                additionalProperties: { type: string }
+        openIdConnectUrl: { type: string }
+    ServiceDefinition:
+      type: object
+      required: [name, slug, endpointIds]
+      properties:
+        name: { type: string }
+        slug: { type: string }
+        description: { type: string }
+        endpointIds:
+          type: array
+          items: { type: string }
+    SecurityRequirement:
+      type: object
+      required: [schemes]
+      description: All schemes in one requirement must be satisfied together.
+      properties:
+        schemes:
+          type: array
+          items:
+            type: object
+            required: [key, scopes]
+            properties:
+              key: { type: string }
+              scopes:
+                type: array
+                items: { type: string }
+    EndpointSummary:
+      type: object
+      description: An endpoint with raw JSON schemas removed to keep the payload light.
+      required: [id, method, path, name, tags, service, deprecated, parameters, responses, security, servers]
+      properties:
+        id:
+          type: string
+          example: "get /pets/{petId}"
+          description: Stable identifier, usable in `options.endpointIds`.
+        method:
+          $ref: "#/components/schemas/HttpMethod"
+        path: { type: string }
+        name: { type: string }
+        operationId: { type: string }
+        summary: { type: string }
+        description: { type: string }
+        tags:
+          type: array
+          items: { type: string }
+        service: { type: string }
+        deprecated: { type: boolean }
+        parameters:
+          type: array
+          items:
+            type: object
+            required: [name, in, required, deprecated, exampleFromSpec]
+            properties:
+              name: { type: string }
+              in:
+                type: string
+                enum: [path, query, header, cookie]
+              required: { type: boolean }
+              description: { type: string }
+              deprecated: { type: boolean }
+              type:
+                type: string
+                description: Readable type, e.g. `string (uuid)` or `integer[]`.
+              example: {}
+              exampleFromSpec: { type: boolean }
+        requestBody:
+          type: object
+          required: [required, contents]
+          properties:
+            required: { type: boolean }
+            description: { type: string }
+            contents:
+              type: array
+              items:
+                type: object
+                required: [mediaType, exampleFromSpec]
+                properties:
+                  mediaType: { type: string }
+                  example: {}
+                  exampleFromSpec: { type: boolean }
+        responses:
+          type: array
+          items:
+            type: object
+            required: [status, mediaTypes]
+            properties:
+              status:
+                type: string
+                example: "200"
+              description: { type: string }
+              mediaTypes:
+                type: array
+                items: { type: string }
+        security:
+          type: array
+          description: Empty means the endpoint is explicitly public.
+          items:
+            $ref: "#/components/schemas/SecurityRequirement"
+        servers:
+          type: array
+          items:
+            $ref: "#/components/schemas/ServerDefinition"
+    AnalysisResponse:
+      type: object
+      required: [success, discovery, metadata, statistics, warnings, servers, securitySchemes, services, endpoints]
+      properties:
+        success:
+          type: boolean
+          enum: [true]
+        discovery:
+          $ref: "#/components/schemas/DiscoveryResult"
+        metadata:
+          $ref: "#/components/schemas/ApiMetadata"
+        statistics:
+          $ref: "#/components/schemas/ConversionStatistics"
+        warnings:
+          type: array
+          items:
+            $ref: "#/components/schemas/ConversionWarning"
+        servers:
+          type: array
+          items:
+            $ref: "#/components/schemas/ServerDefinition"
+        securitySchemes:
+          type: array
+          items:
+            $ref: "#/components/schemas/AuthenticationDefinition"
+        services:
+          type: array
+          items:
+            $ref: "#/components/schemas/ServiceDefinition"
+        endpoints:
+          type: array
+          items:
+            $ref: "#/components/schemas/EndpointSummary"
+    PreviewResponse:
+      type: object
+      required: [metadata, statistics, services, endpoints, warnings]
+      properties:
+        metadata:
+          $ref: "#/components/schemas/ApiMetadata"
+        statistics:
+          $ref: "#/components/schemas/ConversionStatistics"
+        services:
+          type: array
+          items:
+            type: object
+            required: [name, slug, endpoints]
+            properties:
+              name: { type: string }
+              slug: { type: string }
+              description: { type: string }
+              endpoints:
+                type: integer
+                description: Number of endpoints in this service.
+        endpoints:
+          type: array
+          items:
+            type: object
+            required: [id, method, path, name, service, deprecated, tags]
+            properties:
+              id: { type: string }
+              method:
+                $ref: "#/components/schemas/HttpMethod"
+              path: { type: string }
+              name: { type: string }
+              service: { type: string }
+              deprecated: { type: boolean }
+              tags:
+                type: array
+                items: { type: string }
+        warnings:
+          type: array
+          items:
+            $ref: "#/components/schemas/ConversionWarning"
+    ProgressEvent:
+      type: object
+      required: [stage, status, message]
+      properties:
+        stage:
+          type: string
+          enum: [discovering, parsing, extracting, organizing, generating]
+        status:
+          type: string
+          enum: [started, completed]
+        message:
+          type: string
+        detail:
+          type: object
+          additionalProperties: true
+          description: "Structured detail, e.g. `{ specUrl }` or `{ endpoints: 42 }`."
+    AnalyzeStreamLine:
+      type: object
+      description: |
+        One line of the `application/x-ndjson` stream. `type` decides which other fields are present:
+        - `progress`: `event`
+        - `result`: `data` (an AnalysisResponse)
+        - `error`: `status` (the HTTP status it would have had) and `error`
+      required: [type]
+      properties:
+        type:
+          type: string
+          enum: [progress, result, error]
+        event:
+          $ref: "#/components/schemas/ProgressEvent"
+        data:
+          $ref: "#/components/schemas/AnalysisResponse"
+        status:
+          type: integer
+        error:
+          $ref: "#/components/schemas/ErrorBody"

@@ -1,0 +1,17 @@
+{
+  "name": "@specly/config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared TypeScript and tsup configuration for the Specly monorepo.",
+  "files": [
+    "tsconfig.base.json",
+    "tsconfig.library.json",
+    "tsup.library.js"
+  ],
+  "exports": {
+    "./tsconfig.base.json": "./tsconfig.base.json",
+    "./tsconfig.library.json": "./tsconfig.library.json",
+    "./tsup": "./tsup.library.js"
+  }
+}

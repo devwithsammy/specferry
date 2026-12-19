@@ -1,0 +1,33 @@
+{
+  "name": "@specly/generator-bruno",
+  "version": "0.1.0",
+  "description": "Generates Bruno collections (bruno.json, .bru files, environments) from a Specly ApiDefinition.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@specly/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@specly/config": "workspace:*",
+    "@usebruno/lang": "^0.42.0"
+  }
+}

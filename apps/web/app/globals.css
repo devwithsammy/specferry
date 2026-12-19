@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Specly design tokens.
+ * Light theme "Drafting": cool paper, graphite ink, a single cobalt accent.
+ * Dark theme "Blueprint": deep navy paper with lifted cobalt.
+ */
+:root {
+  --paper: #f5f7fa;
+  --surface: #ffffff;
+  --sunken: #edf0f5;
+  --rule: #d9dee7;
+  --rule-strong: #c3cad6;
+  --ink: #121722;
+  --graphite: #586174;
+  --faint: #8a93a5;
+  --cobalt: #2b54e6;
+  --cobalt-ink: #1d3fb8;
+  --cobalt-wash: #e7edff;
+  --on-cobalt: #ffffff;
+  --verdigris: #0e8a76;
+  --amber: #a86a12;
+  --danger: #c2412f;
+  --violet: #6b4fc8;
+  --grid: rgb(43 84 230 / 0.07);
+  --shadow: 0 1px 0 rgb(18 23 34 / 0.04), 0 8px 24px -12px rgb(18 23 34 / 0.18);
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #0c1422;
+  --surface: #111b2d;
+  --sunken: #0a1120;
+  --rule: #22304a;
+  --rule-strong: #2f4163;
+  --ink: #e5ebf5;
+  --graphite: #8c98ae;
+  --faint: #5f6c84;
+  --cobalt: #7a98ff;
+  --cobalt-ink: #a7baff;
+  --cobalt-wash: #18264a;
+  --on-cobalt: #0c1422;
+  --verdigris: #3cc7ae;
+  --amber: #e2a94b;
+  --danger: #ff8a78;
+  --violet: #b49cff;
+  --grid: rgb(122 152 255 / 0.08);
+  --shadow: 0 1px 0 rgb(0 0 0 / 0.2), 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-faint: var(--faint);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-ink: var(--cobalt-ink);
+  --color-cobalt-wash: var(--cobalt-wash);
+  --color-on-cobalt: var(--on-cobalt);
+  --color-verdigris: var(--verdigris);
+  --color-amber: var(--amber);
+  --color-danger: var(--danger);
+  --color-violet: var(--violet);
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "IBM Plex Sans Condensed", "IBM Plex Sans", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --shadow-panel: var(--shadow);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  ::selection {
+    background: var(--cobalt-wash);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
+  }
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer components {
+  /* Blueprint grid, used once: behind the generator. */
+  .blueprint {
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: -1px -1px;
+  }
+
+  /* Technical-drawing corner ticks marking the generator's frame. */
+  .ticks {
+    position: relative;
+  }
+  .ticks::before,
+  .ticks::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--cobalt);
+    pointer-events: none;
+  }
+  .ticks::before {
+    top: -6px;
+    left: -6px;
+    border-top: 1.5px solid;
+    border-left: 1.5px solid;
+  }
+  .ticks::after {
+    bottom: -6px;
+    right: -6px;
+    border-bottom: 1.5px solid;
+    border-right: 1.5px solid;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule-strong) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

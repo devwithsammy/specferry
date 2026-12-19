@@ -1,0 +1,40 @@
+{
+  "name": "@specly/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Specly REST API - a thin Express layer over @specly/core.",
+  "type": "module",
+  "main": "./dist/server.js",
+  "scripts": {
+    "dev": "node --conditions=source --import tsx --watch --env-file-if-exists=.env src/server.ts",
+    "build": "tsup",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "fflate": "^0.8.2",
+    "helmet": "^8.0.0",
+    "ipaddr.js": "^2.2.0",
+    "pino": "^9.5.0",
+    "pino-http": "^10.3.0",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1",
+    "undici": "^6.21.0",
+    "yaml": "^2.6.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@specly/config": "workspace:*",
+    "@specly/core": "workspace:*",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/supertest": "^6.0.2",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@types/swagger-ui-express": "^4.1.8",
+    "pino-pretty": "^13.0.0",
+    "supertest": "^7.0.0"
+  }
+}

@@ -1,0 +1,35 @@
+openapi: 3.1.0
+info:
+  title: Notes API
+  version: 1.0.0
+  description: OpenAPI 3.1 example split across files to exercise external $ref resolution.
+servers:
+  - url: /api
+paths:
+  /notes:
+    $ref: "./paths/notes.yaml"
+  /notes/{noteId}:
+    get:
+      tags: [Notes]
+      operationId: getNote
+      parameters:
+        - $ref: "./components/parameters.yaml#/NoteId"
+      responses:
+        "200":
+          description: A note.
+          content:
+            application/json:
+              schema:
+                $ref: "./components/schemas.yaml#/Note"
+components:
+  securitySchemes:
+    oauth:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://auth.notes.example/oauth/token
+          scopes:
+            notes:read: Read notes
+            notes:write: Write notes
+security:
+  - oauth: [notes:read]

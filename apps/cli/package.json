@@ -1,0 +1,40 @@
+{
+  "name": "specly",
+  "version": "0.1.0",
+  "description": "Convert Swagger/OpenAPI docs - including ones running on localhost - into Postman and Bruno collections.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "specly": "./bin/specly.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "keywords": ["openapi", "swagger", "postman", "bruno", "cli", "api", "collection", "converter"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "node --conditions=source --import tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^7.2.0",
+    "chalk": "^5.4.1",
+    "commander": "^12.1.0",
+    "fflate": "^0.8.2",
+    "ipaddr.js": "^2.2.0",
+    "ora": "^8.1.1",
+    "undici": "^6.21.0",
+    "yaml": "^2.6.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@specly/config": "workspace:*",
+    "@specly/core": "workspace:*"
+  }
+}

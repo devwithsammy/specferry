@@ -1,0 +1,35 @@
+{
+  "name": "@specly/openapi",
+  "version": "0.1.0",
+  "description": "Specification discovery, safe fetching, parsing, $ref resolution and endpoint extraction for Swagger 2.0 and OpenAPI 3.x.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@specly/shared": "workspace:*",
+    "ipaddr.js": "^2.2.0",
+    "undici": "^6.21.0",
+    "yaml": "^2.6.1"
+  },
+  "devDependencies": {
+    "@specly/config": "workspace:*"
+  }
+}

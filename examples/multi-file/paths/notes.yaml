@@ -1,0 +1,27 @@
+get:
+  tags: [Notes]
+  summary: List notes
+  operationId: listNotes
+  responses:
+    "200":
+      description: Notes.
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: "../components/schemas.yaml#/Note"
+post:
+  tags: [Notes]
+  summary: Create a note
+  operationId: createNote
+  security:
+    - oauth: [notes:write]
+  requestBody:
+    content:
+      application/json:
+        schema:
+          $ref: "../components/schemas.yaml#/NoteInput"
+  responses:
+    "201":
+      description: Created.

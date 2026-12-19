@@ -1,0 +1,25 @@
+Note:
+  type: object
+  properties:
+    id:
+      type: string
+      format: uuid
+    title:
+      type: [string, "null"]
+      examples: ["Groceries"]
+    body:
+      type: string
+    tags:
+      type: array
+      items:
+        type: string
+NoteInput:
+  type: object
+  required: [title]
+  properties:
+    title:
+      type: string
+      examples: ["Groceries"]
+    body:
+      type: string
+      examples: ["Milk, eggs"]

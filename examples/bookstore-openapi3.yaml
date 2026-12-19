@@ -1,0 +1,416 @@
+openapi: 3.0.3
+info:
+  title: Bookstore API
+  version: 2.4.0
+  description: |
+    A realistic OpenAPI 3.0 example used by Specly's tests and docs.
+    Covers tags, shared parameters, bearer + API key auth, request/response
+    examples, multipart uploads, deprecated operations and recursive schemas.
+  contact:
+    name: Bookstore Platform Team
+    email: platform@bookstore.example
+  license:
+    name: MIT
+servers:
+  - url: https://{region}.api.bookstore.example/v2
+    description: Production
+    variables:
+      region:
+        default: eu
+        enum: [eu, us]
+  - url: http://localhost:4004/v2
+    description: Local development
+tags:
+  - name: Books
+    description: Browse and manage the catalogue.
+  - name: Authors
+    description: Author profiles.
+  - name: Orders
+    description: Checkout and order history.
+security:
+  - bearerAuth: []
+paths:
+  /books:
+    get:
+      tags: [Books]
+      summary: List books
+      operationId: listBooks
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/Limit"
+        - name: genre
+          in: query
+          schema:
+            type: string
+            enum: [fiction, non-fiction, science, history]
+        - name: q
+          in: query
+          description: Full-text search query.
+          schema:
+            type: string
+          example: dune
+      responses:
+        "200":
+          description: A page of books.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BookPage"
+    post:
+      tags: [Books]
+      summary: Create a book
+      operationId: createBook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookInput"
+            examples:
+              dune:
+                summary: Dune
+                value:
+                  title: Dune
+                  isbn: "9780441172719"
+                  authorId: 7
+                  genre: fiction
+                  price: 9.99
+      responses:
+        "201":
+          description: Created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Book"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+  /books/{bookId}:
+    parameters:
+      - name: bookId
+        in: path
+        required: true
+        description: Identifier of the book.
+        schema:
+          type: integer
+          format: int64
+        example: 42
+    get:
+      tags: [Books]
+      summary: Get a book
+      operationId: getBook
+      security: []
+      responses:
+        "200":
+          description: The book.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Book"
+              example:
+                id: 42
+                title: The Hitchhiker's Guide to the Galaxy
+                isbn: "9780345391803"
+                authorId: 3
+                genre: fiction
+                price: 7.5
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags: [Books]
+      summary: Update a book
+      operationId: updateBook
+      requestBody:
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: "#/components/schemas/BookInput"
+      responses:
+        "200":
+          description: Updated.
+    delete:
+      tags: [Books]
+      summary: Delete a book
+      operationId: deleteBook
+      parameters:
+        - name: X-Request-Reason
+          in: header
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Deleted.
+  /books/{bookId}/cover:
+    put:
+      tags: [Books]
+      summary: Upload a cover image
+      operationId: uploadCover
+      parameters:
+        - name: bookId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                caption:
+                  type: string
+                  example: First edition cover
+      responses:
+        "204":
+          description: Uploaded.
+  /books/search:
+    get:
+      tags: [Books]
+      summary: Legacy search
+      operationId: legacySearch
+      deprecated: true
+      parameters:
+        - name: term
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Results.
+  /authors:
+    get:
+      tags: [Authors]
+      operationId: listAuthors
+      security:
+        - apiKeyAuth: []
+      responses:
+        "200":
+          description: Authors.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Author"
+  /authors/{authorId}:
+    get:
+      tags: [Authors]
+      summary: Get an author
+      operationId: getAuthor
+      parameters:
+        - name: authorId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Author.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Author"
+  /orders:
+    post:
+      tags: [Orders]
+      summary: Place an order
+      operationId: placeOrder
+      security:
+        - bearerAuth: []
+          apiKeyAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderInput"
+      responses:
+        "201":
+          description: Order placed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+    get:
+      tags: [Orders]
+      summary: List my orders
+      operationId: listOrders
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+              enum: [pending, paid, shipped]
+        - name: session
+          in: cookie
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Orders.
+  /health:
+    get:
+      summary: Health check
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: ok
+    head:
+      responses:
+        "200":
+          description: OK
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  parameters:
+    Page:
+      name: page
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    Limit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        default: 20
+        maximum: 100
+  responses:
+    NotFound:
+      description: Resource not found.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    ValidationError:
+      description: Validation failed.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Book:
+      allOf:
+        - $ref: "#/components/schemas/BookInput"
+        - type: object
+          required: [id]
+          properties:
+            id:
+              type: integer
+              format: int64
+              readOnly: true
+            createdAt:
+              type: string
+              format: date-time
+              readOnly: true
+    BookInput:
+      type: object
+      required: [title, authorId]
+      properties:
+        title:
+          type: string
+          example: Dune
+        isbn:
+          type: string
+        authorId:
+          type: integer
+        genre:
+          type: string
+          enum: [fiction, non-fiction, science, history]
+        price:
+          type: number
+          format: float
+          minimum: 0
+    BookPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Book"
+        total:
+          type: integer
+    Author:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: Frank Herbert
+        mentor:
+          $ref: "#/components/schemas/Author"
+    OrderInput:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              bookId:
+                type: integer
+              quantity:
+                type: integer
+                minimum: 1
+        shippingAddress:
+          $ref: "#/components/schemas/Address"
+    Order:
+      allOf:
+        - $ref: "#/components/schemas/OrderInput"
+        - type: object
+          properties:
+            id:
+              type: string
+            status:
+              type: string
+              enum: [pending, paid, shipped]
+    Address:
+      type: object
+      properties:
+        line1:
+          type: string
+        city:
+          type: string
+        country:
+          type: string
+          example: NG
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
