@@ -1,7 +1,7 @@
 import chalk from "chalk";
 import { checkbox, input } from "@inquirer/prompts";
 import type { Command } from "commander";
-import { bundleArtifacts, type OutputFormat } from "@specly/core";
+import { bundleArtifacts, type OutputFormat } from "@specferry/core";
 import { createEngine } from "../lib/engine";
 import { collect, parseFormats, toConversionOptions, type SharedFlags } from "../lib/options";
 import { displayPath, writeArtifacts } from "../lib/output";
@@ -66,11 +66,11 @@ export function registerConvert(program: Command, version: string) {
     "after",
     `
 Examples:
-  $ specly convert https://petstore3.swagger.io/api/v3/openapi.json
-  $ specly convert http://localhost:4004/api/docs/ --format both
-  $ specly convert ./openapi.yaml --format bruno --output ./collections
-  $ specly convert ./openapi.json -f postman --methods GET,POST --services users
-  $ specly convert http://localhost:3000/api -H "Authorization: Bearer $TOKEN" --force --json`,
+  $ specferry convert https://petstore3.swagger.io/api/v3/openapi.json
+  $ specferry convert http://localhost:4004/api/docs/ --format both
+  $ specferry convert ./openapi.yaml --format bruno --output ./collections
+  $ specferry convert ./openapi.json -f postman --methods GET,POST --services users
+  $ specferry convert http://localhost:3000/api -H "Authorization: Bearer $TOKEN" --force --json`,
   );
 
   command.action(async (sourceArg: string | undefined, flags: ConvertFlags) => {

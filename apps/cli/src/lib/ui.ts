@@ -1,6 +1,6 @@
 import chalk from "chalk";
 import ora, { type Ora } from "ora";
-import { formatBytes, type ConversionStatistics, type HttpMethod, type ProgressEvent } from "@specly/core";
+import { formatBytes, type ConversionStatistics, type HttpMethod, type ProgressEvent } from "@specferry/core";
 
 /** All human output goes to stderr so stdout stays clean for `--json`. */
 export interface Ui {
@@ -72,7 +72,7 @@ export function createUi(options: { quiet?: boolean; json?: boolean }): Ui {
 
 export function banner(ui: Ui, version: string) {
   ui.log();
-  ui.log(`  ${accent("◆")} ${chalk.bold("Specly")} ${dim(`v${version}`)}`);
+  ui.log(`  ${accent("◆")} ${chalk.bold("Specferry")} ${dim(`v${version}`)}`);
   ui.log();
 }
 

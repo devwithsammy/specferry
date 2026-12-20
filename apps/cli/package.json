@@ -1,11 +1,11 @@
 {
-  "name": "specly",
+  "name": "specferry",
   "version": "0.1.0",
   "description": "Convert Swagger/OpenAPI docs - including ones running on localhost - into Postman and Bruno collections.",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "specly": "./bin/specly.js"
+    "specferry": "./bin/specferry.js"
   },
   "files": [
     "bin",
@@ -34,7 +34,7 @@
     "zod": "^3.24.1"
   },
   "devDependencies": {
-    "@specly/config": "workspace:*",
-    "@specly/core": "workspace:*"
+    "@specferry/config": "workspace:*",
+    "@specferry/core": "workspace:*"
   }
 }

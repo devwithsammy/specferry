@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import type { AnalyzeRequest, GenerateRequest } from "@specly/core";
+import type { AnalyzeRequest, GenerateRequest } from "@specferry/core";
 import type { ConversionService } from "../services/conversion.service";
 
 /** RFC 6266 / 5987 Content-Disposition with an ASCII fallback. */
@@ -32,7 +32,7 @@ export class CollectionsController {
   /**
    * Generates collections and streams the file back as binary - Postman JSON,
    * a Bruno ZIP, or a ZIP bundle when several artifacts are produced.
-   * Metadata travels in `X-Specly-*` headers so the body stays a plain file.
+   * Metadata travels in `X-Specferry-*` headers so the body stays a plain file.
    */
   generate = async (req: Request, res: Response) => {
     const { source, formats, options } = req.body as GenerateRequest;
@@ -41,11 +41,11 @@ export class CollectionsController {
     res.setHeader("content-length", String(download.content.byteLength));
     res.setHeader("content-disposition", contentDisposition(download.filename));
     res.setHeader("cache-control", "no-store");
-    res.setHeader("x-specly-filename", encodeURIComponent(download.filename));
-    res.setHeader("x-specly-endpoints", String(result.statistics.totalEndpoints));
-    res.setHeader("x-specly-services", String(result.statistics.totalServices));
-    res.setHeader("x-specly-artifacts", result.artifacts.map((a) => encodeURIComponent(a.filename)).join(","));
-    res.setHeader("x-specly-warnings", String(result.warnings.length));
+    res.setHeader("x-specferry-filename", encodeURIComponent(download.filename));
+    res.setHeader("x-specferry-endpoints", String(result.statistics.totalEndpoints));
+    res.setHeader("x-specferry-services", String(result.statistics.totalServices));
+    res.setHeader("x-specferry-artifacts", result.artifacts.map((a) => encodeURIComponent(a.filename)).join(","));
+    res.setHeader("x-specferry-warnings", String(result.warnings.length));
     res.end(Buffer.from(download.content.buffer, download.content.byteOffset, download.content.byteLength));
   };
 }

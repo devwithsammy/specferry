@@ -1,4 +1,4 @@
-import { HTTP_METHODS, type AuthConfiguration, type ConversionOptions, type GroupBy, type HttpMethod, type OutputFormat } from "@specly/core";
+import { HTTP_METHODS, type AuthConfiguration, type ConversionOptions, type GroupBy, type HttpMethod, type OutputFormat } from "@specferry/core";
 import { CliError, EXIT } from "./exit-codes";
 
 export interface SharedFlags {

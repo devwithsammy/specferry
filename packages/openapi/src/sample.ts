@@ -1,4 +1,4 @@
-import type { SchemaObject } from "@specly/shared";
+import type { SchemaObject } from "@specferry/shared";
 import { isRecord } from "./parse";
 
 export type SampleMode = "request" | "response";

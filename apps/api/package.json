@@ -1,8 +1,8 @@
 {
-  "name": "@specly/api",
+  "name": "@specferry/api",
   "version": "0.1.0",
   "private": true,
-  "description": "Specly REST API - a thin Express layer over @specly/core.",
+  "description": "Specferry REST API - a thin Express layer over @specferry/core.",
   "type": "module",
   "main": "./dist/server.js",
   "scripts": {
@@ -27,8 +27,8 @@
     "zod": "^3.24.1"
   },
   "devDependencies": {
-    "@specly/config": "workspace:*",
-    "@specly/core": "workspace:*",
+    "@specferry/config": "workspace:*",
+    "@specferry/core": "workspace:*",
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.0",
     "@types/supertest": "^6.0.2",

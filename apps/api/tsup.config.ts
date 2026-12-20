@@ -8,5 +8,5 @@ export default defineConfig({
   platform: "node",
   clean: true,
   sourcemap: true,
-  noExternal: [/^@specly\//],
+  noExternal: [/^@specferry\//],
 });

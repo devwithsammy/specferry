@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { HTTP_METHODS, isHttpUrl, type ConversionOptions, type HttpMethod, type OutputFormat } from "@specly/shared";
+import { HTTP_METHODS, isHttpUrl, type ConversionOptions, type HttpMethod, type OutputFormat } from "@specferry/shared";
 
 export const MAX_DOCUMENT_BYTES = 5 * 1024 * 1024;
 
@@ -131,7 +131,7 @@ export function optionsFrom(values: GeneratorForm): ConversionOptions {
 /** CLI flags equivalent to the form, for the localhost hand-off. */
 export function cliCommand(url: string, values: Pick<GeneratorForm, "postman" | "bruno" | "collectionName" | "groupBy">): string {
   const format = values.postman && values.bruno ? "both" : values.postman ? "postman" : "bruno";
-  const parts = ["npx specly convert", url, "--format", format];
+  const parts = ["npx specferry convert", url, "--format", format];
   if (values.groupBy !== "tag") parts.push("--group-by", values.groupBy);
   if (values.collectionName) parts.push("--name", JSON.stringify(values.collectionName));
   return parts.join(" ");

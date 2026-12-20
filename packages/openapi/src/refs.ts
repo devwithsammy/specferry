@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import { DEFAULT_LIMITS, ERROR_CODES, SpeclyError, type ConversionWarning } from "@specly/shared";
+import { DEFAULT_LIMITS, ERROR_CODES, SpecferryError, type ConversionWarning } from "@specferry/shared";
 import type { DocumentFetcher } from "./net/fetcher";
 import { readSpecFile } from "./net/fetcher";
 import { isRecord, parseText } from "./parse";
@@ -18,7 +18,7 @@ interface Located {
   base: string;
 }
 
-const ROOT_PLACEHOLDER = "specly:root";
+const ROOT_PLACEHOLDER = "specferry:root";
 
 function decodePointerSegment(segment: string): string {
   let decoded = segment;
@@ -94,7 +94,7 @@ export class RefResolver {
         const target = splitRef(ref, base);
         if (!target || this.documents.has(target.doc) || target.doc === base) continue;
         if (this.documents.size > max) {
-          throw new SpeclyError(ERROR_CODES.REF_RESOLUTION_FAILED, `The specification references more than ${max} external documents.`);
+          throw new SpecferryError(ERROR_CODES.REF_RESOLUTION_FAILED, `The specification references more than ${max} external documents.`);
         }
         const loaded = await this.loadExternal(target.doc, ref);
         if (loaded === undefined) continue;
@@ -121,7 +121,7 @@ export class RefResolver {
       }
       return this.unresolved(ref, `unsupported reference location "${uri}"`);
     } catch (error) {
-      if (error instanceof SpeclyError && error.code === ERROR_CODES.BLOCKED_ADDRESS) throw error;
+      if (error instanceof SpecferryError && error.code === ERROR_CODES.BLOCKED_ADDRESS) throw error;
       return this.unresolved(ref, (error as Error).message);
     }
   }

@@ -1,4 +1,4 @@
-# Runs the hosted Specly stack: Express API + Next.js web app.
+# Runs the hosted Specferry stack: Express API + Next.js web app.
 # No database is needed: conversions are stateless and in-memory.
 # (Localhost specs are converted with the CLI, not by these containers.)
 services:

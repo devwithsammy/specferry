@@ -5,7 +5,7 @@ import type {
   MediaContent,
   OutputFormat,
   ProgressEvent,
-} from "@specly/shared";
+} from "@specferry/shared";
 
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000").replace(/\/+$/, "");
 
@@ -50,7 +50,7 @@ async function errorFrom(response: Response): Promise<ApiError> {
 function networkError(error: unknown): ApiError {
   if (error instanceof ApiError) return error;
   if ((error as Error)?.name === "AbortError") return new ApiError("ABORTED", "Cancelled.", 0);
-  return new ApiError("NETWORK_ERROR", `Can't reach the Specly API at ${API_URL}. Check that it's running.`, 0);
+  return new ApiError("NETWORK_ERROR", `Can't reach the Specferry API at ${API_URL}. Check that it's running.`, 0);
 }
 
 /**
@@ -122,8 +122,8 @@ export async function generateCollections(source: RemoteSource, formats: OutputF
     throw networkError(error);
   }
   if (!response.ok) throw await errorFrom(response);
-  const filename = decodeURIComponent(response.headers.get("x-specly-filename") ?? "specly-collection");
-  return { blob: await response.blob(), filename, endpoints: Number(response.headers.get("x-specly-endpoints") ?? 0) };
+  const filename = decodeURIComponent(response.headers.get("x-specferry-filename") ?? "specferry-collection");
+  return { blob: await response.blob(), filename, endpoints: Number(response.headers.get("x-specferry-endpoints") ?? 0) };
 }
 
 export function saveFile(file: GeneratedFile) {

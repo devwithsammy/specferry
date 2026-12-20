@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { rateLimit } from "express-rate-limit";
-import { SPECLY_VERSION, analyzeRequestSchema, discoverRequestSchema, generateRequestSchema } from "@specly/core";
+import { SPECFERRY_VERSION, analyzeRequestSchema, discoverRequestSchema, generateRequestSchema } from "@specferry/core";
 import type { Env } from "../config/env";
 import { CollectionsController } from "../controllers/collections.controller";
 import { SpecificationsController } from "../controllers/specifications.controller";
@@ -42,7 +42,7 @@ export function createRouter(service: ConversionService, env: Env): Router {
    *         $ref: "#/components/responses/RateLimited"
    */
   router.get("/health", (_req, res) => {
-    res.json({ status: "ok", version: SPECLY_VERSION, uptimeSeconds: Math.round((Date.now() - startedAt) / 1000) });
+    res.json({ status: "ok", version: SPECFERRY_VERSION, uptimeSeconds: Math.round((Date.now() - startedAt) / 1000) });
   });
 
   /**
@@ -54,7 +54,7 @@ export function createRouter(service: ConversionService, env: Env): Router {
    *     summary: Discover a specification from a URL
    *     description: |
    *       Resolves a URL to an OpenAPI/Swagger document. The URL may point at the raw spec or at a
-   *       documentation page: Specly inspects Swagger UI configuration, Redoc pages and common paths
+   *       documentation page: Specferry inspects Swagger UI configuration, Redoc pages and common paths
    *       such as `/openapi.json` and `/v3/api-docs`.
    *
    *       When Swagger UI advertises several specs, they are listed in `discovery.candidates`.
@@ -223,7 +223,7 @@ export function createRouter(service: ConversionService, env: Env): Router {
    *       - `bruno` alone: Bruno collection as a ZIP (`application/zip`)
    *       - several formats or `splitByService: true`: a ZIP bundle of every artifact
    *
-   *       Summary metadata is returned in `X-Specly-*` headers so the body stays a plain file.
+   *       Summary metadata is returned in `X-Specferry-*` headers so the body stays a plain file.
    *     requestBody:
    *       required: true
    *       content:
@@ -250,19 +250,19 @@ export function createRouter(service: ConversionService, env: Env): Router {
    *           Content-Disposition:
    *             description: "`attachment` with an ASCII `filename` and an RFC 5987 `filename*`."
    *             schema: { type: string }
-   *           X-Specly-Filename:
+   *           X-Specferry-Filename:
    *             description: URI-encoded download filename.
    *             schema: { type: string }
-   *           X-Specly-Endpoints:
+   *           X-Specferry-Endpoints:
    *             description: Number of endpoints included.
    *             schema: { type: integer }
-   *           X-Specly-Services:
+   *           X-Specferry-Services:
    *             description: Number of services (folders) included.
    *             schema: { type: integer }
-   *           X-Specly-Artifacts:
+   *           X-Specferry-Artifacts:
    *             description: Comma-separated, URI-encoded filenames of every generated artifact.
    *             schema: { type: string }
-   *           X-Specly-Warnings:
+   *           X-Specferry-Warnings:
    *             description: Number of conversion warnings.
    *             schema: { type: integer }
    *         content:

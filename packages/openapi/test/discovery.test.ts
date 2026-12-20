@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { commonSpecCandidates, discoverSpecification, extractBalanced, findConfigScripts, parseUiConfig, type DocumentFetcher } from "@specly/openapi";
-import { SpeclyError } from "@specly/shared";
+import { commonSpecCandidates, discoverSpecification, extractBalanced, findConfigScripts, parseUiConfig, type DocumentFetcher } from "@specferry/openapi";
+import { SpecferryError } from "@specferry/shared";
 
 const SPEC = { openapi: "3.0.0", info: { title: "T", version: "1" }, paths: { "/a": { get: { responses: { 200: { description: "ok" } } } } } };
 
@@ -131,7 +131,7 @@ describe("discoverSpecification", () => {
   it("fails with a helpful error when nothing is found", async () => {
     const fetcher = mockFetcher({ "https://nothing.dev/": { contentType: "text/html", body: "<html>hello</html>" } });
     const error = await discoverSpecification("https://nothing.dev/", fetcher).catch((e) => e);
-    expect(error).toBeInstanceOf(SpeclyError);
+    expect(error).toBeInstanceOf(SpecferryError);
     expect(error.code).toBe("DISCOVERY_FAILED");
     expect(error.hint).toMatch(/direct link/);
     expect(error.details.tried.length).toBeGreaterThan(3);

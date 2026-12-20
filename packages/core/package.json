@@ -1,7 +1,7 @@
 {
-  "name": "@specly/core",
+  "name": "@specferry/core",
   "version": "0.1.0",
-  "description": "Specly's independent conversion engine: OpenAPI/Swagger in, Postman and Bruno collections out.",
+  "description": "Specferry's independent conversion engine: OpenAPI/Swagger in, Postman and Bruno collections out.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -33,13 +33,13 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@specly/generator-bruno": "workspace:*",
-    "@specly/generator-postman": "workspace:*",
-    "@specly/openapi": "workspace:*",
-    "@specly/shared": "workspace:*",
+    "@specferry/generator-bruno": "workspace:*",
+    "@specferry/generator-postman": "workspace:*",
+    "@specferry/openapi": "workspace:*",
+    "@specferry/shared": "workspace:*",
     "fflate": "^0.8.2"
   },
   "devDependencies": {
-    "@specly/config": "workspace:*"
+    "@specferry/config": "workspace:*"
   }
 }

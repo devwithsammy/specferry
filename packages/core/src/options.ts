@@ -1,10 +1,10 @@
 import {
   ERROR_CODES,
-  SpeclyError,
+  SpecferryError,
   conversionOptionsSchema,
   type ConversionOptions,
   type ResolvedConversionOptions,
-} from "@specly/shared";
+} from "@specferry/shared";
 
 export const DEFAULT_OPTIONS: Omit<ResolvedConversionOptions, "collectionName" | "collectionDescription" | "baseUrl" | "methods" | "services" | "endpointIds"> = {
   groupBy: "tag",
@@ -23,7 +23,7 @@ export function resolveOptions(options: ConversionOptions = {}): ResolvedConvers
   const parsed = conversionOptionsSchema.safeParse(options);
   if (!parsed.success) {
     const issue = parsed.error.issues[0];
-    throw new SpeclyError(ERROR_CODES.INVALID_OPTIONS, `Invalid option ${issue?.path.join(".") || ""}: ${issue?.message ?? "invalid value"}`.replace("option : ", "options: "), {
+    throw new SpecferryError(ERROR_CODES.INVALID_OPTIONS, `Invalid option ${issue?.path.join(".") || ""}: ${issue?.message ?? "invalid value"}`.replace("option : ", "options: "), {
       details: { issues: parsed.error.issues },
     });
   }

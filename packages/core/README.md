@@ -1,18 +1,18 @@
-# @specly/core
+# @specferry/core
 
-The Specly conversion engine: Swagger 2.0 / OpenAPI 3.x in, Postman v2.1 and Bruno collections out. It is framework-free, so it works in servers, CLIs, scripts, build steps and editor extensions.
+The Specferry conversion engine: Swagger 2.0 / OpenAPI 3.x in, Postman v2.1 and Bruno collections out. It is framework-free, so it works in servers, CLIs, scripts, build steps and editor extensions.
 
 ```bash
-pnpm add @specly/core
+pnpm add @specferry/core
 ```
 
 ## Quick start
 
 ```ts
 import { writeFile } from "node:fs/promises";
-import { Specly } from "@specly/core";
+import { Specferry } from "@specferry/core";
 
-const result = await Specly.convert({
+const result = await Specferry.convert({
   source: "https://api.example.com/openapi.json",
   formats: ["postman", "bruno"],
 });
@@ -22,7 +22,7 @@ for (const artifact of result.artifacts) {
 }
 ```
 
-## `new Specly(engineOptions?)`
+## `new Specferry(engineOptions?)`
 
 | Option | Default | Description |
 | --- | --- | --- |
@@ -38,11 +38,11 @@ for (const artifact of result.artifacts) {
 ## Sources
 
 ```ts
-specly.generate({ source: "https://api.example.com/docs/" });          // URL: spec, Swagger UI or Redoc page
-specly.generate({ source: "./openapi.yaml" });                         // string path → file source
-specly.generate({ source: { type: "url", url: "http://localhost:4004/api/docs/" } });
-specly.generate({ source: { type: "file", path: "./openapi.json" } });
-specly.generate({ source: { type: "document", content: openApiObjectOrText, baseUrl?: "https://…" } });
+specferry.generate({ source: "https://api.example.com/docs/" });          // URL: spec, Swagger UI or Redoc page
+specferry.generate({ source: "./openapi.yaml" });                         // string path → file source
+specferry.generate({ source: { type: "url", url: "http://localhost:4004/api/docs/" } });
+specferry.generate({ source: { type: "file", path: "./openapi.json" } });
+specferry.generate({ source: { type: "document", content: openApiObjectOrText, baseUrl?: "https://…" } });
 ```
 
 ## Methods
@@ -52,7 +52,7 @@ specly.generate({ source: { type: "document", content: openApiObjectOrText, base
 Discovers, parses and extracts the spec, then applies options (grouping and filters) without generating files.
 
 ```ts
-const analysis = await specly.analyze({ source: "./openapi.yaml" });
+const analysis = await specferry.analyze({ source: "./openapi.yaml" });
 analysis.metadata;    // { title, version, description, specVersion, rawSpecVersion, sourceUrl, ... }
 analysis.statistics;  // { totalEndpoints, totalServices, deprecatedEndpoints, methods, excludedEndpoints, securitySchemes }
 analysis.api;         // ApiDefinition: servers, securitySchemes, services, endpoints (fully normalised)
@@ -63,7 +63,7 @@ analysis.warnings;    // ConversionWarning[]: unresolved refs, cycles, unsupport
 ### `generate({ source, formats?, options?, onProgress? }) → Promise<ConversionResult>`
 
 ```ts
-const result = await specly.generate({
+const result = await specferry.generate({
   source: "http://localhost:4004/api/docs/",
   formats: ["postman", "bruno"],              // default: both
   options: { collectionName: "My API", groupBy: "tag", includeDeprecated: true },
@@ -82,7 +82,7 @@ Split the pipeline so a host can load once and generate many times. The API uses
 - `bundleArtifacts(artifacts, name)` puts several artifacts into one ZIP (`postman/…`, `bruno/…`).
 - `createZip(entries)`, `normalizeSource(input)`, `resolveOptions(options)`.
 - `generatePostmanCollection(api, options)` and `generateBrunoCollection(api, options)` run the generators directly.
-- Everything from `@specly/shared` (types, Zod schemas, `SpeclyError`, `ERROR_CODES`).
+- Everything from `@specferry/shared` (types, Zod schemas, `SpecferryError`, `ERROR_CODES`).
 
 ## Conversion options
 
@@ -107,7 +107,7 @@ Split the pipeline so a host can load once and generate many times. The API uses
 ## Progress
 
 ```ts
-await specly.generate({
+await specferry.generate({
   source,
   onProgress: (e) => console.log(e.stage, e.status, e.message),
 });
@@ -116,22 +116,22 @@ await specly.generate({
 
 ## Errors
 
-Every failure is a `SpeclyError` with a stable `code` (and usually a `hint`):
+Every failure is a `SpecferryError` with a stable `code` (and usually a `hint`):
 
 `INVALID_SOURCE`, `INVALID_URL`, `UNSUPPORTED_PROTOCOL`, `BLOCKED_ADDRESS`, `DNS_LOOKUP_FAILED`, `FETCH_FAILED`, `FETCH_TIMEOUT`, `HTTP_ERROR`, `RESPONSE_TOO_LARGE`, `TOO_MANY_REDIRECTS`, `FILE_NOT_FOUND`, `FILE_ACCESS_DENIED`, `DISCOVERY_FAILED`, `PARSE_ERROR`, `INVALID_SPECIFICATION`, `UNSUPPORTED_VERSION`, `REF_RESOLUTION_FAILED`, `NO_ENDPOINTS`, `INVALID_OPTIONS`, `GENERATION_FAILED`.
 
 ```ts
-import { isSpeclyError } from "@specly/core";
-try { await specly.generate({ source }); }
-catch (e) { if (isSpeclyError(e)) console.error(e.code, e.message, e.hint); }
+import { isSpecferryError } from "@specferry/core";
+try { await specferry.generate({ source }); }
+catch (e) { if (isSpecferryError(e)) console.error(e.code, e.message, e.hint); }
 ```
 
 ## Using it from other tools
 
 ```ts
 // VS Code extension, build script, or any tool on the developer's machine:
-const specly = new Specly({ network: { allowPrivateNetworks: true } });
+const specferry = new Specferry({ network: { allowPrivateNetworks: true } });
 
 // Multi-tenant server:
-const specly = new Specly({ network: { allowPrivateNetworks: false }, allowFileSources: false });
+const specferry = new Specferry({ network: { allowPrivateNetworks: false }, allowFileSources: false });
 ```

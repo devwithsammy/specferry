@@ -1,4 +1,4 @@
-import { COMMON_SPEC_PATHS, ERROR_CODES, SpeclyError, type DiscoveryCandidate, type DiscoveryResult } from "@specly/shared";
+import { COMMON_SPEC_PATHS, ERROR_CODES, SpecferryError, type DiscoveryCandidate, type DiscoveryResult } from "@specferry/shared";
 import type { DocumentFetcher, FetchedDocument } from "./net/fetcher";
 import { isRecord, isSpecDocument, parseText, type RawDocument } from "./parse";
 
@@ -183,13 +183,13 @@ function asSpec(fetched: FetchedDocument): { document: RawDocument; format: "jso
 async function loadSpecFrom(fetcher: DocumentFetcher, url: string): Promise<{ document: RawDocument; format: "json" | "yaml"; url: string }> {
   const fetched = await fetcher.fetch(url);
   if (fetched.status >= 400) {
-    throw new SpeclyError(ERROR_CODES.HTTP_ERROR, `The documentation references ${url}, but it returned HTTP ${fetched.status}.`, {
+    throw new SpecferryError(ERROR_CODES.HTTP_ERROR, `The documentation references ${url}, but it returned HTTP ${fetched.status}.`, {
       details: { url, status: fetched.status },
     });
   }
   const spec = asSpec(fetched);
   if (!spec) {
-    throw new SpeclyError(ERROR_CODES.INVALID_SPECIFICATION, `The documentation references ${url}, but it is not a valid OpenAPI or Swagger document.`, {
+    throw new SpecferryError(ERROR_CODES.INVALID_SPECIFICATION, `The documentation references ${url}, but it is not a valid OpenAPI or Swagger document.`, {
       details: { url },
     });
   }
@@ -308,11 +308,11 @@ export async function discoverSpecification(url: string, fetcher: DocumentFetche
         return { document: spec.document, discovery: { specUrl: response.url, strategy: "common-path", candidates: [], format: spec.format } };
       }
     } catch (error) {
-      if (error instanceof SpeclyError && (error.code === ERROR_CODES.BLOCKED_ADDRESS || error.code === ERROR_CODES.DNS_LOOKUP_FAILED)) throw error;
+      if (error instanceof SpecferryError && (error.code === ERROR_CODES.BLOCKED_ADDRESS || error.code === ERROR_CODES.DNS_LOOKUP_FAILED)) throw error;
     }
   }
 
-  throw new SpeclyError(
+  throw new SpecferryError(
     ERROR_CODES.DISCOVERY_FAILED,
     isOk
       ? `Could not find an OpenAPI or Swagger specification at ${url}.`

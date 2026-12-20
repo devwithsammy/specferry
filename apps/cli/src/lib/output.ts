@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
-import type { CollectionArtifact } from "@specly/core";
+import type { CollectionArtifact } from "@specferry/core";
 import { CliError, EXIT } from "./exit-codes";
 
 export interface WrittenOutput {

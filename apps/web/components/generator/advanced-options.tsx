@@ -4,7 +4,7 @@ import * as Collapsible from "@radix-ui/react-collapsible";
 import { ChevronRight } from "lucide-react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import type { ReactNode } from "react";
-import { HTTP_METHODS } from "@specly/shared";
+import { HTTP_METHODS } from "@specferry/shared";
 import { Input, Textarea } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";

@@ -10,7 +10,7 @@ import { bruno, example, root, validatePostman } from "../../../test-support/hel
 const ENTRY = join(root, "apps/cli/src/index.ts");
 
 /** Runs the real CLI entry point (from source) in a child process. */
-function cli(args: string[], cwd = mkdtempSync(join(tmpdir(), "specly-cli-"))): Promise<{ code: number; stdout: string; stderr: string; cwd: string }> {
+function cli(args: string[], cwd = mkdtempSync(join(tmpdir(), "specferry-cli-"))): Promise<{ code: number; stdout: string; stderr: string; cwd: string }> {
   return new Promise((resolve) => {
     const child = spawn(process.execPath, ["--conditions=source", "--import", "tsx", ENTRY, ...args], {
       cwd: root,
@@ -24,9 +24,9 @@ function cli(args: string[], cwd = mkdtempSync(join(tmpdir(), "specly-cli-"))): 
   });
 }
 
-const tmp = () => mkdtempSync(join(tmpdir(), "specly-out-"));
+const tmp = () => mkdtempSync(join(tmpdir(), "specferry-out-"));
 
-describe("specly CLI", () => {
+describe("specferry CLI", () => {
   let server: Server;
   let base: string;
 

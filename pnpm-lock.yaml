@@ -75,10 +75,10 @@ importers:
         specifier: ^3.24.1
         version: 3.25.76
     devDependencies:
-      '@specly/config':
+      '@specferry/config':
         specifier: workspace:*
         version: link:../../packages/config
-      '@specly/core':
+      '@specferry/core':
         specifier: workspace:*
         version: link:../../packages/core
       '@types/cors':
@@ -133,10 +133,10 @@ importers:
         specifier: ^3.24.1
         version: 3.25.76
     devDependencies:
-      '@specly/config':
+      '@specferry/config':
         specifier: workspace:*
         version: link:../../packages/config
-      '@specly/core':
+      '@specferry/core':
         specifier: workspace:*
         version: link:../../packages/core
 
@@ -178,7 +178,7 @@ importers:
       '@radix-ui/react-tooltip':
         specifier: ^1.1.6
         version: 1.5.1(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@specly/shared':
+      '@specferry/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       '@tanstack/react-query':
@@ -238,33 +238,33 @@ importers:
 
   packages/core:
     dependencies:
-      '@specly/generator-bruno':
+      '@specferry/generator-bruno':
         specifier: workspace:*
         version: link:../generators/bruno
-      '@specly/generator-postman':
+      '@specferry/generator-postman':
         specifier: workspace:*
         version: link:../generators/postman
-      '@specly/openapi':
+      '@specferry/openapi':
         specifier: workspace:*
         version: link:../openapi
-      '@specly/shared':
+      '@specferry/shared':
         specifier: workspace:*
         version: link:../shared
       fflate:
         specifier: ^0.8.2
         version: 0.8.4
     devDependencies:
-      '@specly/config':
+      '@specferry/config':
         specifier: workspace:*
         version: link:../config
 
   packages/generators/bruno:
     dependencies:
-      '@specly/shared':
+      '@specferry/shared':
         specifier: workspace:*
         version: link:../../shared
     devDependencies:
-      '@specly/config':
+      '@specferry/config':
         specifier: workspace:*
         version: link:../../config
       '@usebruno/lang':
@@ -273,17 +273,17 @@ importers:
 
   packages/generators/postman:
     dependencies:
-      '@specly/shared':
+      '@specferry/shared':
         specifier: workspace:*
         version: link:../../shared
     devDependencies:
-      '@specly/config':
+      '@specferry/config':
         specifier: workspace:*
         version: link:../../config
 
   packages/openapi:
     dependencies:
-      '@specly/shared':
+      '@specferry/shared':
         specifier: workspace:*
         version: link:../shared
       ipaddr.js:
@@ -296,7 +296,7 @@ importers:
         specifier: ^2.6.1
         version: 2.9.1
     devDependencies:
-      '@specly/config':
+      '@specferry/config':
         specifier: workspace:*
         version: link:../config
 
@@ -306,7 +306,7 @@ importers:
         specifier: ^3.24.1
         version: 3.25.76
     devDependencies:
-      '@specly/config':
+      '@specferry/config':
         specifier: workspace:*
         version: link:../config
 

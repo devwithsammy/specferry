@@ -1,17 +1,17 @@
-# Specly
+# Specferry
 
 **From API specs to ready-to-use collections.**
 
-Specly converts Swagger 2.0 and OpenAPI 3.x documentation into complete, importable **Postman (v2.1)** and **Bruno** collections. You can feed it a raw JSON/YAML spec, a Swagger UI or Redoc page, a local file, or a pasted document.
+Specferry converts Swagger 2.0 and OpenAPI 3.x documentation into complete, importable **Postman (v2.1)** and **Bruno** collections. You can feed it a raw JSON/YAML spec, a Swagger UI or Redoc page, a local file, or a pasted document.
 
 There are three ways to use it, and all three run the same engine:
 
 | Surface | Where | Use it when |
 | --- | --- | --- |
 | **Web app** | `apps/web` (Next.js) | You have a public docs URL or a spec file and want a download in the browser |
-| **CLI** | `apps/cli` (`npx specly`) | Your API runs on **localhost** or a private network, or you're in CI |
+| **CLI** | `apps/cli` (`npx specferry`) | Your API runs on **localhost** or a private network, or you're in CI |
 | **REST API** | `apps/api` (Express) | Another app or integration needs conversions over HTTP |
-| **Library** | `packages/core` (`@specly/core`) | You want conversions inside your own Node.js program |
+| **Library** | `packages/core` (`@specferry/core`) | You want conversions inside your own Node.js program |
 
 ```
                  ┌──────────────┐   HTTP    ┌──────────────┐
@@ -19,8 +19,8 @@ There are three ways to use it, and all three run the same engine:
                  └──────────────┘           └──────────────┘  │
                                                               ▼
   Terminal ────▶ ┌──────────────┐  import   ┌──────────────────────────┐
-                 │  apps/cli    │ ────────▶ │  @specly/core (engine)   │
-                 └──────────────┘           │   ├─ @specly/openapi     │
+                 │  apps/cli    │ ────────▶ │  @specferry/core (engine)   │
+                 └──────────────┘           │   ├─ @specferry/openapi     │
   Your code ─────────────────────── import ▶│   ├─ generator-postman   │
                                             │   └─ generator-bruno     │
                                             └──────────────────────────┘
@@ -43,34 +43,34 @@ Open http://localhost:3000, paste a spec URL (for example `https://petstore3.swa
 ### Convert a local API with the CLI
 
 ```bash
-pnpm --filter specly build
-node apps/cli/bin/specly.js convert http://localhost:4004/api/docs/ --format both
-# once published: npx specly convert http://localhost:4004/api/docs/ --format both
+pnpm --filter specferry build
+node apps/cli/bin/specferry.js convert http://localhost:4004/api/docs/ --format both
+# once published: npx specferry convert http://localhost:4004/api/docs/ --format both
 ```
 
 ### Use the engine in code
 
 ```ts
-import { Specly } from "@specly/core";
+import { Specferry } from "@specferry/core";
 
-const result = await Specly.convert({ source: "./openapi.yaml", formats: ["postman", "bruno"] });
+const result = await Specferry.convert({ source: "./openapi.yaml", formats: ["postman", "bruno"] });
 ```
 
 ## Repository layout
 
 ```
-specly/
+specferry/
 ├── apps/
 │   ├── web/            Next.js App Router frontend (talks to the API over HTTP only)
-│   ├── api/            Express REST API (thin layer over @specly/core)
-│   └── cli/            `specly` CLI (imports @specly/core directly)
+│   ├── api/            Express REST API (thin layer over @specferry/core)
+│   └── cli/            `specferry` CLI (imports @specferry/core directly)
 ├── packages/
-│   ├── core/           @specly/core: the conversion engine and public API
-│   ├── openapi/        @specly/openapi: safe fetching, discovery, parsing, $ref resolution, extraction
+│   ├── core/           @specferry/core: the conversion engine and public API
+│   ├── openapi/        @specferry/openapi: safe fetching, discovery, parsing, $ref resolution, extraction
 │   ├── generators/
-│   │   ├── postman/    @specly/generator-postman: Postman Collection v2.1
-│   │   └── bruno/      @specly/generator-bruno: .bru files, bruno.json, environments
-│   ├── shared/         @specly/shared: domain types, Zod schemas, errors, helpers
+│   │   ├── postman/    @specferry/generator-postman: Postman Collection v2.1
+│   │   └── bruno/      @specferry/generator-bruno: .bru files, bruno.json, environments
+│   ├── shared/         @specferry/shared: domain types, Zod schemas, errors, helpers
 │   └── config/         shared tsconfig and tsup presets
 ├── examples/           sample specs (OpenAPI 3.0, Swagger 2.0, multi-file OpenAPI 3.1)
 ├── test-support/       test helpers (Postman schema validation, Bruno parser)
@@ -86,7 +86,7 @@ specly/
 | `pnpm build` | Builds every package and app |
 | `pnpm test` | Runs every test (engine, generators, CLI, API) |
 | `pnpm typecheck` | Type-checks every workspace |
-| `pnpm specly <args>` | Runs the CLI from source |
+| `pnpm specferry <args>` | Runs the CLI from source |
 
 ## Testing
 
@@ -117,7 +117,7 @@ No database is required. Conversions are stateless, and the API only keeps a sho
 ## Documentation
 
 - [Architecture](docs/architecture.md)
-- [Conversion engine (`@specly/core`)](packages/core/README.md)
+- [Conversion engine (`@specferry/core`)](packages/core/README.md)
 - [CLI](apps/cli/README.md)
 - [REST API](apps/api/README.md)
 - [Web app](apps/web/README.md)

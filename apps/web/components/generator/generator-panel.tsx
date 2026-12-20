@@ -5,7 +5,7 @@ import { useMutation } from "@tanstack/react-query";
 import { Braces, FileJson, FolderTree, Link2, LoaderCircle, Upload } from "lucide-react";
 import { useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { looksLikePrivateHost, type ConversionOptions, type OutputFormat } from "@specly/shared";
+import { looksLikePrivateHost, type ConversionOptions, type OutputFormat } from "@specferry/shared";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";

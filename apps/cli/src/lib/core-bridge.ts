@@ -1,8 +1,8 @@
-import { SPECLY_VERSION, isSpeclyError, type ProgressListener, type Specly } from "@specly/core";
+import { SPECFERRY_VERSION, isSpecferryError, type ProgressListener, type Specferry } from "@specferry/core";
 
-export { SPECLY_VERSION, isSpeclyError };
+export { SPECFERRY_VERSION, isSpecferryError };
 
-/** Runs discovery + extraction only (used by `specly discover`). */
-export function loadSpecificationForDiscovery(engine: Specly, url: string, onProgress: ProgressListener) {
+/** Runs discovery + extraction only (used by `specferry discover`). */
+export function loadSpecificationForDiscovery(engine: Specferry, url: string, onProgress: ProgressListener) {
   return engine.load(url.trim(), onProgress);
 }

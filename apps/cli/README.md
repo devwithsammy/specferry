@@ -1,23 +1,23 @@
-# specly (CLI)
+# specferry (CLI)
 
 Convert Swagger/OpenAPI docs into Postman and Bruno collections from your terminal. This includes docs served from **localhost**, VPNs and private networks, because the conversion engine runs on your machine. The hosted backend is never involved.
 
 ```bash
-npx specly convert http://localhost:4004/api/docs/ --format both
+npx specferry convert http://localhost:4004/api/docs/ --format both
 ```
 
 ## Commands
 
-### `specly convert [source]`
+### `specferry convert [source]`
 
 `source` can be a spec URL, a Swagger UI or Redoc page URL, or a path to a `.json`, `.yaml` or `.yml` file.
 
 ```bash
-specly convert https://api.example.com/openapi.json
-specly convert http://localhost:4004/api/docs/
-specly convert ./openapi.json --format bruno
-specly convert ./openapi.json --format postman
-specly convert ./openapi.json --format both --output ./collections
+specferry convert https://api.example.com/openapi.json
+specferry convert http://localhost:4004/api/docs/
+specferry convert ./openapi.json --format bruno
+specferry convert ./openapi.json --format postman
+specferry convert ./openapi.json --format both --output ./collections
 ```
 
 By default, files go to `./collections`. Postman is written as `<name>.postman_collection.json`. Bruno is written as an importable folder (use **Open Collection** in Bruno), or as a `.zip` with `--bruno-zip`.
@@ -48,11 +48,11 @@ By default, files go to `./collections`. Postman is written as `<name>.postman_c
 | `-q, --quiet` | Only print errors |
 | `-i, --interactive` | Prompt for formats, name and output directory |
 
-### `specly analyze <source>`
+### `specferry analyze <source>`
 
 Prints metadata, auth schemes and services without writing files. Add `--list` to show every endpoint, or `--json` for the full analysis.
 
-### `specly discover <url>`
+### `specferry discover <url>`
 
 Finds the OpenAPI document behind a docs page and prints its URL.
 
@@ -61,7 +61,7 @@ Finds the OpenAPI document behind a docs page and prints its URL.
 Output is non-interactive when stdout/stderr are not TTYs or `CI` is set. Human output goes to stderr, and `--json` output goes to stdout.
 
 ```bash
-npx specly convert "$SPEC_URL" --format both --output ./collections --force --json > specly.json
+npx specferry convert "$SPEC_URL" --format both --output ./collections --force --json > specferry.json
 ```
 
 ### Exit codes
@@ -79,8 +79,8 @@ npx specly convert "$SPEC_URL" --format both --output ./collections --force --js
 ## Development
 
 ```bash
-pnpm --filter specly dev convert ../../examples/bookstore-openapi3.yaml   # from source
-pnpm --filter specly build && node bin/specly.js --help                   # bundled build
+pnpm --filter specferry dev convert ../../examples/bookstore-openapi3.yaml   # from source
+pnpm --filter specferry build && node bin/specferry.js --help                   # bundled build
 ```
 
-The build bundles the `@specly/*` workspace packages into `dist/` (third-party dependencies stay external), so the package can be published to npm on its own with `pnpm --filter specly publish`.
+The build bundles the `@specferry/*` workspace packages into `dist/` (third-party dependencies stay external), so the package can be published to npm on its own with `pnpm --filter specferry publish`.

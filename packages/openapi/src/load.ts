@@ -1,6 +1,6 @@
 import { resolve as resolvePath } from "node:path";
 import { pathToFileURL } from "node:url";
-import { ERROR_CODES, SpeclyError, type DiscoveryResult, type SpecificationSource } from "@specly/shared";
+import { ERROR_CODES, SpecferryError, type DiscoveryResult, type SpecificationSource } from "@specferry/shared";
 import { discoverSpecification } from "./discovery";
 import { readSpecFile, type DocumentFetcher } from "./net/fetcher";
 import { isSpecDocument, parseSpecification, type RawDocument } from "./parse";
@@ -27,7 +27,7 @@ export async function loadSpecification(source: SpecificationSource, context: Lo
     }
     case "file": {
       if (!context.allowFileSources) {
-        throw new SpeclyError(ERROR_CODES.FILE_ACCESS_DENIED, "Reading local files is disabled in this environment.");
+        throw new SpecferryError(ERROR_CODES.FILE_ACCESS_DENIED, "Reading local files is disabled in this environment.");
       }
       const absolute = resolvePath(source.path);
       const text = await readSpecFile(absolute);
@@ -40,13 +40,13 @@ export async function loadSpecification(source: SpecificationSource, context: Lo
         return { document, discovery: { strategy: "document", candidates: [], format, specUrl: source.baseUrl }, baseUri: source.baseUrl };
       }
       if (!isSpecDocument(source.content)) {
-        throw new SpeclyError(ERROR_CODES.INVALID_SPECIFICATION, "The document is not a Swagger or OpenAPI specification (missing `openapi` or `swagger` field).");
+        throw new SpecferryError(ERROR_CODES.INVALID_SPECIFICATION, "The document is not a Swagger or OpenAPI specification (missing `openapi` or `swagger` field).");
       }
       // Clone so callers' objects are never mutated.
       const document = structuredClone(source.content) as RawDocument;
       return { document, discovery: { strategy: "document", candidates: [], format: "json", specUrl: source.baseUrl }, baseUri: source.baseUrl };
     }
     default:
-      throw new SpeclyError(ERROR_CODES.INVALID_SOURCE, `Unknown source type "${(source as { type?: string }).type}".`);
+      throw new SpecferryError(ERROR_CODES.INVALID_SOURCE, `Unknown source type "${(source as { type?: string }).type}".`);
   }
 }

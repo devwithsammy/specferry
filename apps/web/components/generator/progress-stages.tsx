@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, LoaderCircle, X } from "lucide-react";
-import { CONVERSION_STAGES, type ConversionStage } from "@specly/shared";
+import { CONVERSION_STAGES, type ConversionStage } from "@specferry/shared";
 import type { StageState } from "@/lib/store";
 import { cn } from "@/lib/utils";
 

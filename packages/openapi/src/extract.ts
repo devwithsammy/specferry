@@ -17,7 +17,7 @@ import {
   type SchemaObject,
   type SecurityRequirement,
   type ServerDefinition,
-} from "@specly/shared";
+} from "@specferry/shared";
 import { groupEndpoints } from "./grouping";
 import { detectSpecVersion, isRecord, type RawDocument } from "./parse";
 import type { RefResolver } from "./refs";
@@ -491,7 +491,7 @@ class Extractor {
   }
 }
 
-/** Normalises a (Swagger 2.0 or OpenAPI 3.x) document into Specly's `ApiDefinition`. */
+/** Normalises a (Swagger 2.0 or OpenAPI 3.x) document into Specferry's `ApiDefinition`. */
 export function extractApiDefinition(doc: RawDocument, resolver: RefResolver, options: ExtractOptions = {}): ApiDefinition {
   return new Extractor(doc, resolver, options).run();
 }

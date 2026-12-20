@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
-  title: "Specly - From API specs to ready-to-use collections",
+  title: "Specferry - From API specs to ready-to-use collections",
   description: "Turn any Swagger or OpenAPI specification into complete Bruno and Postman collections. No manual setup. No missing endpoints.",
   icons: { icon: "/icon.svg" },
 };

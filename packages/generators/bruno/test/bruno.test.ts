@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { Specly, resolveOptions, type ConversionOptions } from "@specly/core";
-import { bruKey, generateBrunoCollection, type BrunoCollection } from "@specly/generator-bruno";
+import { Specferry, resolveOptions, type ConversionOptions } from "@specferry/core";
+import { bruKey, generateBrunoCollection, type BrunoCollection } from "@specferry/generator-bruno";
 import { bruno, example } from "../../../../test-support/helpers";
 
-const specly = new Specly();
+const specferry = new Specferry();
 
 async function build(name: string, options: ConversionOptions = {}): Promise<BrunoCollection> {
-  const loaded = await specly.load(example(name));
-  return generateBrunoCollection(specly.analyzeLoaded(loaded, options).api, resolveOptions(options));
+  const loaded = await specferry.load(example(name));
+  return generateBrunoCollection(specferry.analyzeLoaded(loaded, options).api, resolveOptions(options));
 }
 
 const file = (c: BrunoCollection, path: string) => c.files.find((f) => f.path === path)?.content;
@@ -144,7 +144,7 @@ describe("Bruno generator", () => {
         },
       },
     };
-    return specly.generate({ source: { type: "document", content: doc }, formats: ["bruno"] }).then((result) => {
+    return specferry.generate({ source: { type: "document", content: doc }, formats: ["bruno"] }).then((result) => {
       for (const entry of result.artifacts[0]!.entries!) {
         const text = new TextDecoder().decode(entry.content);
         if (entry.path.endsWith(".bru") && !entry.path.includes("environments") && !entry.path.endsWith("collection.bru") && !entry.path.endsWith("folder.bru")) {

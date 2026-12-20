@@ -23,7 +23,7 @@ export const ERROR_CODES = {
 
 export type ErrorCode = (typeof ERROR_CODES)[keyof typeof ERROR_CODES];
 
-export interface SpeclyErrorJSON {
+export interface SpecferryErrorJSON {
   code: ErrorCode;
   message: string;
   hint?: string;
@@ -31,24 +31,24 @@ export interface SpeclyErrorJSON {
 }
 
 /**
- * The single error type thrown by Specly packages. Every failure carries a
+ * The single error type thrown by Specferry packages. Every failure carries a
  * stable `code` so applications can map it to HTTP statuses, exit codes or
  * UI copy without string matching.
  */
-export class SpeclyError extends Error {
+export class SpecferryError extends Error {
   readonly code: ErrorCode;
   readonly hint?: string;
   readonly details?: Record<string, unknown>;
 
   constructor(code: ErrorCode, message: string, options: { hint?: string; details?: Record<string, unknown>; cause?: unknown } = {}) {
     super(message, options.cause !== undefined ? { cause: options.cause } : undefined);
-    this.name = "SpeclyError";
+    this.name = "SpecferryError";
     this.code = code;
     this.hint = options.hint;
     this.details = options.details;
   }
 
-  toJSON(): SpeclyErrorJSON {
+  toJSON(): SpecferryErrorJSON {
     return {
       code: this.code,
       message: this.message,
@@ -58,6 +58,6 @@ export class SpeclyError extends Error {
   }
 }
 
-export function isSpeclyError(error: unknown): error is SpeclyError {
-  return error instanceof SpeclyError || (typeof error === "object" && error !== null && (error as { name?: string }).name === "SpeclyError" && "code" in error);
+export function isSpecferryError(error: unknown): error is SpecferryError {
+  return error instanceof SpecferryError || (typeof error === "object" && error !== null && (error as { name?: string }).name === "SpecferryError" && "code" in error);
 }

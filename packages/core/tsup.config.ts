@@ -1,4 +1,4 @@
 import { defineConfig } from "tsup";
-import { libraryConfig } from "@specly/config/tsup";
+import { libraryConfig } from "@specferry/config/tsup";
 
 export default defineConfig(libraryConfig());

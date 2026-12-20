@@ -1,5 +1,5 @@
 import { Lock, LockOpen } from "lucide-react";
-import type { AuthenticationDefinition } from "@specly/shared";
+import type { AuthenticationDefinition } from "@specferry/shared";
 import type { EndpointSummary } from "@/lib/api";
 import { cn } from "@/lib/utils";
 

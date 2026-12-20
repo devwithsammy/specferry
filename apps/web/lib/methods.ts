@@ -1,4 +1,4 @@
-import type { HttpMethod } from "@specly/shared";
+import type { HttpMethod } from "@specferry/shared";
 
 /** Method colours reuse the palette so badges never overpower the interface. */
 export const METHOD_STYLE: Record<HttpMethod, { text: string; bar: string }> = {

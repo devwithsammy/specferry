@@ -1,9 +1,9 @@
 {
-  "name": "@specly/config",
+  "name": "@specferry/config",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Shared TypeScript and tsup configuration for the Specly monorepo.",
+  "description": "Shared TypeScript and tsup configuration for the Specferry monorepo.",
   "files": [
     "tsconfig.base.json",
     "tsconfig.library.json",

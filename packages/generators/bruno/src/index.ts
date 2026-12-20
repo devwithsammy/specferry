@@ -17,7 +17,7 @@ import {
   type AuthPlan,
   type EndpointDefinition,
   type ResolvedConversionOptions,
-} from "@specly/shared";
+} from "@specferry/shared";
 import { dictBlock, joinBlocks, listBlock, textBlock, type BruPair } from "./bru";
 
 export { bruKey, bruValue, dictBlock, textBlock, listBlock } from "./bru";

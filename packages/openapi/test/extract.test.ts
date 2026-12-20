@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RefResolver, extractApiDefinition, parseSpecification, parseText, sampleFromSchema, groupEndpoints } from "@specly/openapi";
+import { RefResolver, extractApiDefinition, parseSpecification, parseText, sampleFromSchema, groupEndpoints } from "@specferry/openapi";
 import { example, readExample } from "../../../test-support/helpers";
 import { pathToFileURL } from "node:url";
 

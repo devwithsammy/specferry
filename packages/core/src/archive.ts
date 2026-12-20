@@ -1,5 +1,5 @@
 import { zipSync, type Zippable } from "fflate";
-import { MIME_TYPES, slugify, type CollectionArtifact } from "@specly/shared";
+import { MIME_TYPES, slugify, type CollectionArtifact } from "@specferry/shared";
 
 const encoder = new TextEncoder();
 // Fixed timestamp keeps archives byte-for-byte reproducible.
@@ -33,7 +33,7 @@ export function bundleArtifacts(artifacts: CollectionArtifact[], name: string): 
   const content = createZip(entries);
   return {
     format: artifacts[0]?.format ?? "postman",
-    filename: `${slugify(name, "collection")}-specly.zip`,
+    filename: `${slugify(name, "collection")}-specferry.zip`,
     mimeType: MIME_TYPES.zip,
     content,
     size: content.byteLength,

@@ -1,7 +1,7 @@
 "use client";
 
 import { create } from "zustand";
-import { CONVERSION_STAGES, type ConversionOptions, type ConversionStage, type OutputFormat, type ProgressEvent } from "@specly/shared";
+import { CONVERSION_STAGES, type ConversionOptions, type ConversionStage, type OutputFormat, type ProgressEvent } from "@specferry/shared";
 import type { Analysis, ApiError, RemoteSource } from "./api";
 
 export type StageState = { status: "pending" | "active" | "done" | "failed"; message?: string };

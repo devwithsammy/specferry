@@ -9,6 +9,6 @@
 Try them:
 
 ```bash
-pnpm specly analyze examples/bookstore-openapi3.yaml --list
-pnpm specly convert examples/multi-file/openapi.yaml --format both --output ./collections
+pnpm specferry analyze examples/bookstore-openapi3.yaml --list
+pnpm specferry convert examples/multi-file/openapi.yaml --format both --output ./collections
 ```

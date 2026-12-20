@@ -1,4 +1,4 @@
-export const SPECLY_VERSION = "0.1.0";
+export const SPECFERRY_VERSION = "0.1.0";
 
 export const POSTMAN_SCHEMA_URL = "https://schema.getpostman.com/json/collection/v2.1.0/collection.json";
 

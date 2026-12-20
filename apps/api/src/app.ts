@@ -5,7 +5,7 @@ import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
 import { pinoHttp } from "pino-http";
 import type { Logger } from "pino";
-import { Specly } from "@specly/core";
+import { Specferry } from "@specferry/core";
 import type { Env } from "./config/env";
 import { createLogger } from "./lib/logger";
 import { errorHandler, notFound } from "./middleware/error-handler";
@@ -18,12 +18,12 @@ export interface AppDependencies {
   env: Env;
   logger?: Logger;
   /** Inject a custom engine (tests use one with a mock fetcher). */
-  specly?: Specly;
+  specferry?: Specferry;
 }
 
 /** The hosted engine: SSRF-safe network policy and no local file access. */
-export function createHostedEngine(env: Env): Specly {
-  return new Specly({
+export function createHostedEngine(env: Env): Specferry {
+  return new Specferry({
     network: {
       allowPrivateNetworks: env.ALLOW_PRIVATE_NETWORKS,
       timeoutMs: env.FETCH_TIMEOUT_MS,
@@ -33,10 +33,10 @@ export function createHostedEngine(env: Env): Specly {
   });
 }
 
-export function createApp({ env, logger = createLogger(env), specly = createHostedEngine(env) }: AppDependencies): Express {
+export function createApp({ env, logger = createLogger(env), specferry = createHostedEngine(env) }: AppDependencies): Express {
   const app = express();
   const cache = new AnalysisCacheRepository(env.CACHE_TTL_SECONDS * 1000, env.CACHE_MAX_ENTRIES);
-  const service = new ConversionService(specly, cache);
+  const service = new ConversionService(specferry, cache);
 
   app.disable("x-powered-by");
   app.set("trust proxy", env.TRUST_PROXY);
@@ -63,11 +63,11 @@ export function createApp({ env, logger = createLogger(env), specly = createHost
       exposedHeaders: [
         "content-disposition",
         "x-request-id",
-        "x-specly-filename",
-        "x-specly-endpoints",
-        "x-specly-services",
-        "x-specly-artifacts",
-        "x-specly-warnings",
+        "x-specferry-filename",
+        "x-specferry-endpoints",
+        "x-specferry-services",
+        "x-specferry-artifacts",
+        "x-specferry-warnings",
       ],
       maxAge: 600,
     }),
@@ -84,7 +84,7 @@ export function createApp({ env, logger = createLogger(env), specly = createHost
   app.use(express.json({ limit: env.BODY_LIMIT, strict: true }));
 
   app.get("/", (_req, res) => {
-    res.json({ name: "Specly API", docs: "/api/docs/", health: "/api/v1/health" });
+    res.json({ name: "Specferry API", docs: "/api/docs/", health: "/api/v1/health" });
   });
   app.use("/api/docs", createDocsRouter());
   app.use("/api/v1", createRouter(service, env));

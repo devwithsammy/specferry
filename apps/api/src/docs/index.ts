@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { Router } from "express";
 import swaggerJsdoc from "swagger-jsdoc";
 import swaggerUi from "swagger-ui-express";
-import { SPECLY_VERSION } from "@specly/core";
+import { SPECFERRY_VERSION } from "@specferry/core";
 
 /**
  * Finds the API package root (the folder holding package.json) so the doc
@@ -15,7 +15,7 @@ function packageRoot(): string {
   let dir = dirname(fileURLToPath(import.meta.url));
   while (!existsSync(join(dir, "package.json"))) {
     const parent = dirname(dir);
-    if (parent === dir) throw new Error("Could not locate the @specly/api package root");
+    if (parent === dir) throw new Error("Could not locate the @specferry/api package root");
     dir = parent;
   }
   return dir;
@@ -27,8 +27,8 @@ export const swaggerOptions: swaggerJsdoc.Options = {
   definition: {
     openapi: "3.0.3",
     info: {
-      title: "Specly API",
-      version: SPECLY_VERSION,
+      title: "Specferry API",
+      version: SPECFERRY_VERSION,
       description: [
         "Turns Swagger 2.0 and OpenAPI 3.x specifications into importable **Postman** and **Bruno** collections.",
         "",
@@ -37,7 +37,7 @@ export const swaggerOptions: swaggerJsdoc.Options = {
         "",
         "Errors always use the envelope `{ \"error\": { \"code\", \"message\", \"hint?\", \"details?\", \"requestId?\" } }`.",
         "",
-        "The hosted API refuses private, loopback and link-local addresses (SSRF protection). Use the Specly CLI for specs on `localhost`.",
+        "The hosted API refuses private, loopback and link-local addresses (SSRF protection). Use the Specferry CLI for specs on `localhost`.",
       ].join("\n"),
     },
     servers: [{ url: "/api/v1" }],
@@ -55,6 +55,6 @@ export const swaggerSpec = swaggerJsdoc(swaggerOptions);
 /** Swagger UI. Mount at `/api/docs`. */
 export function createDocsRouter(): Router {
   const router = Router();
-  router.use("/", swaggerUi.serve, swaggerUi.setup(swaggerSpec, { customSiteTitle: "Specly API docs" }));
+  router.use("/", swaggerUi.serve, swaggerUi.setup(swaggerSpec, { customSiteTitle: "Specferry API docs" }));
   return router;
 }

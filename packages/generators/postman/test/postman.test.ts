@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { Specly, resolveOptions, type ConversionOptions } from "@specly/core";
-import { generatePostmanCollection, type PostmanCollection, type PostmanFolder, type PostmanRequestItem } from "@specly/generator-postman";
+import { Specferry, resolveOptions, type ConversionOptions } from "@specferry/core";
+import { generatePostmanCollection, type PostmanCollection, type PostmanFolder, type PostmanRequestItem } from "@specferry/generator-postman";
 import { example, validatePostman } from "../../../../test-support/helpers";
 
-const specly = new Specly();
+const specferry = new Specferry();
 
 async function build(name: string, options: ConversionOptions = {}): Promise<PostmanCollection> {
-  const loaded = await specly.load(example(name));
-  const analysis = specly.analyzeLoaded(loaded, options);
+  const loaded = await specferry.load(example(name));
+  const analysis = specferry.analyzeLoaded(loaded, options);
   return generatePostmanCollection(analysis.api, resolveOptions(options));
 }
 

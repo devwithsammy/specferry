@@ -1,7 +1,7 @@
 import { lookup as dnsLookup, type LookupAddress } from "node:dns";
 import { readFile, stat } from "node:fs/promises";
 import { Agent, fetch as undiciFetch } from "undici";
-import { DEFAULT_LIMITS, ERROR_CODES, SPECLY_VERSION, SpeclyError } from "@specly/shared";
+import { DEFAULT_LIMITS, ERROR_CODES, SPECFERRY_VERSION, SpecferryError } from "@specferry/shared";
 import { blockedAddressReason, isBlockedHostname, isIpLiteral } from "./address-policy";
 
 export interface FetchedDocument {
@@ -34,9 +34,9 @@ export interface NetworkPolicy {
 
 const DEFAULT_ACCEPT = "application/json, application/yaml, application/x-yaml, text/yaml, text/html;q=0.9, */*;q=0.8";
 
-function blockedError(url: string, reason: string): SpeclyError {
-  return new SpeclyError(ERROR_CODES.BLOCKED_ADDRESS, `Refusing to fetch ${url}: it resolves to a ${reason}.`, {
-    hint: "Private and local network addresses cannot be reached from the hosted service. Run the Specly CLI on your machine instead: npx specly convert <url>",
+function blockedError(url: string, reason: string): SpecferryError {
+  return new SpecferryError(ERROR_CODES.BLOCKED_ADDRESS, `Refusing to fetch ${url}: it resolves to a ${reason}.`, {
+    hint: "Private and local network addresses cannot be reached from the hosted service. Run the Specferry CLI on your machine instead: npx specferry convert <url>",
     details: { url, reason },
   });
 }
@@ -47,14 +47,14 @@ export function assertFetchableUrl(rawUrl: string, policy: NetworkPolicy): URL {
   try {
     url = new URL(rawUrl);
   } catch {
-    throw new SpeclyError(ERROR_CODES.INVALID_URL, `"${rawUrl}" is not a valid URL.`);
+    throw new SpecferryError(ERROR_CODES.INVALID_URL, `"${rawUrl}" is not a valid URL.`);
   }
   if (url.protocol !== "http:" && url.protocol !== "https:") {
-    throw new SpeclyError(ERROR_CODES.UNSUPPORTED_PROTOCOL, `Unsupported protocol "${url.protocol}". Only http and https are allowed.`);
+    throw new SpecferryError(ERROR_CODES.UNSUPPORTED_PROTOCOL, `Unsupported protocol "${url.protocol}". Only http and https are allowed.`);
   }
   if (!policy.allowPrivateNetworks) {
     if (url.username || url.password) {
-      throw new SpeclyError(ERROR_CODES.INVALID_URL, "URLs containing credentials are not accepted.");
+      throw new SpecferryError(ERROR_CODES.INVALID_URL, "URLs containing credentials are not accepted.");
     }
     const host = url.hostname;
     if (isBlockedHostname(host)) throw blockedError(rawUrl, "local or internal hostname");
@@ -82,7 +82,7 @@ export function guardedLookup(hostname: string, options: { all?: boolean; family
       const reason = blockedAddressReason(entry.address);
       if (reason) {
         const blocked = new Error(`BLOCKED:${reason}`) as NodeJS.ErrnoException;
-        blocked.code = "ESPECLYBLOCKED";
+        blocked.code = "ESPECFERRYBLOCKED";
         return callback(blocked, opts.all ? [] : "");
       }
     }
@@ -118,7 +118,7 @@ async function readLimited(body: ReadableStream<Uint8Array> | null, limit: numbe
     total += value.byteLength;
     if (total > limit) {
       await reader.cancel().catch(() => undefined);
-      throw new SpeclyError(ERROR_CODES.RESPONSE_TOO_LARGE, `Response from ${url} exceeds the ${Math.round(limit / 1024 / 1024)} MB limit.`);
+      throw new SpecferryError(ERROR_CODES.RESPONSE_TOO_LARGE, `Response from ${url} exceeds the ${Math.round(limit / 1024 / 1024)} MB limit.`);
     }
     chunks.push(value);
   }
@@ -164,26 +164,26 @@ export function createHttpFetcher(policy: NetworkPolicy = {}): DocumentFetcher {
             dispatcher,
             headers: {
               accept: init.accept ?? DEFAULT_ACCEPT,
-              "user-agent": policy.userAgent ?? `Specly/${SPECLY_VERSION} (+https://github.com/specly)`,
+              "user-agent": policy.userAgent ?? `Specferry/${SPECFERRY_VERSION} (+https://github.com/specferry)`,
               ...policy.headers,
             },
           });
         } catch (error) {
-          if (error instanceof SpeclyError) throw error;
+          if (error instanceof SpecferryError) throw error;
           if ((error as Error).name === "TimeoutError" || (error as Error).name === "AbortError") {
-            throw new SpeclyError(ERROR_CODES.FETCH_TIMEOUT, `Timed out after ${timeoutMs / 1000}s while fetching ${current}.`, { details: { url: current } });
+            throw new SpecferryError(ERROR_CODES.FETCH_TIMEOUT, `Timed out after ${timeoutMs / 1000}s while fetching ${current}.`, { details: { url: current } });
           }
           const cause = findCause(error);
-          if (cause?.code === "ESPECLYBLOCKED") throw blockedError(current, cause.message.replace(/^BLOCKED:/, ""));
+          if (cause?.code === "ESPECFERRYBLOCKED") throw blockedError(current, cause.message.replace(/^BLOCKED:/, ""));
           if (cause?.code === "ENOTFOUND" || cause?.code === "EAI_AGAIN") {
-            throw new SpeclyError(ERROR_CODES.DNS_LOOKUP_FAILED, `Could not resolve host ${new URL(current).hostname}.`, { details: { url: current } });
+            throw new SpecferryError(ERROR_CODES.DNS_LOOKUP_FAILED, `Could not resolve host ${new URL(current).hostname}.`, { details: { url: current } });
           }
           if (cause?.code === "ECONNREFUSED") {
-            throw new SpeclyError(ERROR_CODES.FETCH_FAILED, `Connection refused by ${new URL(current).host}. Is the server running?`, {
+            throw new SpecferryError(ERROR_CODES.FETCH_FAILED, `Connection refused by ${new URL(current).host}. Is the server running?`, {
               details: { url: current },
             });
           }
-          throw new SpeclyError(ERROR_CODES.FETCH_FAILED, `Could not fetch ${current}: ${cause?.message ?? (error as Error).message}`, {
+          throw new SpecferryError(ERROR_CODES.FETCH_FAILED, `Could not fetch ${current}: ${cause?.message ?? (error as Error).message}`, {
             details: { url: current },
             cause: error,
           });
@@ -199,7 +199,7 @@ export function createHttpFetcher(policy: NetworkPolicy = {}): DocumentFetcher {
         const declared = Number(response.headers.get("content-length") ?? "0");
         if (declared > maxBytes) {
           await response.body?.cancel().catch(() => undefined);
-          throw new SpeclyError(ERROR_CODES.RESPONSE_TOO_LARGE, `Response from ${current} exceeds the ${Math.round(maxBytes / 1024 / 1024)} MB limit.`);
+          throw new SpecferryError(ERROR_CODES.RESPONSE_TOO_LARGE, `Response from ${current} exceeds the ${Math.round(maxBytes / 1024 / 1024)} MB limit.`);
         }
         const bytes = await readLimited(response.body as ReadableStream<Uint8Array> | null, maxBytes, current);
         return {
@@ -209,7 +209,7 @@ export function createHttpFetcher(policy: NetworkPolicy = {}): DocumentFetcher {
           body: new TextDecoder("utf-8").decode(bytes),
         };
       }
-      throw new SpeclyError(ERROR_CODES.TOO_MANY_REDIRECTS, `Too many redirects while fetching ${inputUrl}.`);
+      throw new SpecferryError(ERROR_CODES.TOO_MANY_REDIRECTS, `Too many redirects while fetching ${inputUrl}.`);
     },
   };
 }
@@ -222,13 +222,13 @@ export async function readSpecFile(path: string, maxBytes: number = DEFAULT_LIMI
   } catch (error) {
     const code = (error as NodeJS.ErrnoException).code;
     if (code === "EACCES" || code === "EPERM") {
-      throw new SpeclyError(ERROR_CODES.FILE_ACCESS_DENIED, `Permission denied reading ${path}.`);
+      throw new SpecferryError(ERROR_CODES.FILE_ACCESS_DENIED, `Permission denied reading ${path}.`);
     }
-    throw new SpeclyError(ERROR_CODES.FILE_NOT_FOUND, `File not found: ${path}`);
+    throw new SpecferryError(ERROR_CODES.FILE_NOT_FOUND, `File not found: ${path}`);
   }
-  if (!info.isFile()) throw new SpeclyError(ERROR_CODES.FILE_NOT_FOUND, `${path} is not a file.`);
+  if (!info.isFile()) throw new SpecferryError(ERROR_CODES.FILE_NOT_FOUND, `${path} is not a file.`);
   if (info.size > maxBytes) {
-    throw new SpeclyError(ERROR_CODES.RESPONSE_TOO_LARGE, `${path} exceeds the ${Math.round(maxBytes / 1024 / 1024)} MB limit.`);
+    throw new SpecferryError(ERROR_CODES.RESPONSE_TOO_LARGE, `${path} exceeds the ${Math.round(maxBytes / 1024 / 1024)} MB limit.`);
   }
   return readFile(path, "utf8");
 }

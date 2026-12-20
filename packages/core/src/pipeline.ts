@@ -1,5 +1,5 @@
-import { groupEndpoints } from "@specly/openapi";
-import type { ApiDefinition, ConversionStatistics, EndpointDefinition, HttpMethod, ResolvedConversionOptions } from "@specly/shared";
+import { groupEndpoints } from "@specferry/openapi";
+import type { ApiDefinition, ConversionStatistics, EndpointDefinition, HttpMethod, ResolvedConversionOptions } from "@specferry/shared";
 
 /** Applies method / service / endpoint / deprecation filters and regroups the remaining endpoints. */
 export function selectEndpoints(api: ApiDefinition, options: ResolvedConversionOptions): ApiDefinition {

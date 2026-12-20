@@ -3,7 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Specly design tokens.
+ * Specferry design tokens.
  * Light theme "Drafting": clean neutral paper, charcoal ink, a single emerald accent.
  * Dark theme "Night Shift": near-black paper with bright mint-emerald.
  * (Accent tokens keep the legacy `cobalt` name so components don't need touching.)

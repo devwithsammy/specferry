@@ -1,7 +1,7 @@
 {
-  "name": "@specly/shared",
+  "name": "@specferry/shared",
   "version": "0.1.0",
-  "description": "Shared types, schemas, constants and utilities for Specly.",
+  "description": "Shared types, schemas, constants and utilities for Specferry.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -27,6 +27,6 @@
     "zod": "^3.24.1"
   },
   "devDependencies": {
-    "@specly/config": "workspace:*"
+    "@specferry/config": "workspace:*"
   }
 }

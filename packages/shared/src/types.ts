@@ -1,5 +1,5 @@
 /**
- * Specly domain model.
+ * Specferry domain model.
  *
  * Every specification (Swagger 2.0 or OpenAPI 3.x) is normalised into an
  * `ApiDefinition`. Generators only ever see this model, never raw specs,

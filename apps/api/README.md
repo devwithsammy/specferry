@@ -1,11 +1,11 @@
-# Specly API
+# Specferry API
 
-A thin Express 5 layer over `@specly/core`. It validates requests, calls the engine with an SSRF-safe network policy (and file access disabled), and returns JSON or binary files.
+A thin Express 5 layer over `@specferry/core`. It validates requests, calls the engine with an SSRF-safe network policy (and file access disabled), and returns JSON or binary files.
 
 ```bash
 cp .env.example .env
-pnpm --filter @specly/api dev      # http://localhost:4000
-pnpm --filter @specly/api build && pnpm --filter @specly/api start
+pnpm --filter @specferry/api dev      # http://localhost:4000
+pnpm --filter @specferry/api build && pnpm --filter @specferry/api start
 ```
 
 ## API docs
@@ -14,7 +14,7 @@ Swagger UI is served at [`/api/docs`](http://localhost:4000/api/docs). It is bui
 
 ## Endpoints
 
-All routes live under `/api/v1`. Request bodies are JSON and validated with the Zod schemas from `@specly/shared`.
+All routes live under `/api/v1`. Request bodies are JSON and validated with the Zod schemas from `@specferry/shared`.
 
 ### `GET /health`
 `{ "status": "ok", "version": "0.1.0", "uptimeSeconds": 12 }`
@@ -57,12 +57,12 @@ Returns the file itself, not JSON:
 | `["bruno"]` | Bruno collection ZIP | `application/zip` |
 | both, or `splitByService` | ZIP bundle (`postman/…`, `bruno/…`) | `application/zip` |
 
-Headers: `Content-Disposition`, `X-Specly-Filename`, `X-Specly-Endpoints`, `X-Specly-Services`, `X-Specly-Artifacts`, `X-Specly-Warnings`.
+Headers: `Content-Disposition`, `X-Specferry-Filename`, `X-Specferry-Endpoints`, `X-Specferry-Services`, `X-Specferry-Artifacts`, `X-Specferry-Warnings`.
 
 ## Errors
 
 ```json
-{ "error": { "code": "BLOCKED_ADDRESS", "message": "…", "hint": "Run the Specly CLI on your machine instead: npx specly convert <url>", "requestId": "…" } }
+{ "error": { "code": "BLOCKED_ADDRESS", "message": "…", "hint": "Run the Specferry CLI on your machine instead: npx specferry convert <url>", "requestId": "…" } }
 ```
 
 | Status | Codes |
@@ -93,7 +93,7 @@ src/
 ├── config/env.ts       Zod-validated environment
 ├── routes/             route table and rate limits
 ├── controllers/        HTTP concerns (NDJSON streaming, binary responses)
-├── services/           ConversionService: orchestrates @specly/core and the cache
+├── services/           ConversionService: orchestrates @specferry/core and the cache
 ├── repositories/       in-memory LRU/TTL analysis cache
 ├── middleware/         validation, error mapping, 404
 └── lib/                logger, HTTP error mapping

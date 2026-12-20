@@ -1,7 +1,7 @@
 {
-  "name": "@specly/generator-postman",
+  "name": "@specferry/generator-postman",
   "version": "0.1.0",
-  "description": "Generates Postman Collection v2.1 JSON from a Specly ApiDefinition.",
+  "description": "Generates Postman Collection v2.1 JSON from a Specferry ApiDefinition.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -24,9 +24,9 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@specly/shared": "workspace:*"
+    "@specferry/shared": "workspace:*"
   },
   "devDependencies": {
-    "@specly/config": "workspace:*"
+    "@specferry/config": "workspace:*"
   }
 }

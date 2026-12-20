@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import type { AnalyzeRequest, DiscoverRequest, ProgressEvent } from "@specly/core";
+import type { AnalyzeRequest, DiscoverRequest, ProgressEvent } from "@specferry/core";
 import { toErrorResponse } from "../middleware/error-handler";
 import type { ConversionService } from "../services/conversion.service";
 

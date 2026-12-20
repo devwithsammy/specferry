@@ -1,22 +1,22 @@
 {
-  "name": "specly-monorepo",
+  "name": "specferry-monorepo",
   "private": true,
   "version": "0.1.0",
-  "description": "Specly - turn Swagger/OpenAPI specifications into importable Postman and Bruno collections.",
+  "description": "Specferry - turn Swagger/OpenAPI specifications into importable Postman and Bruno collections.",
   "packageManager": "pnpm@10.28.0",
   "engines": {
     "node": ">=20.11"
   },
   "scripts": {
-    "build": "pnpm -r --filter \"./packages/**\" build && pnpm --filter @specly/api --filter specly build && pnpm --filter @specly/web build",
+    "build": "pnpm -r --filter \"./packages/**\" build && pnpm --filter @specferry/api --filter specferry build && pnpm --filter @specferry/web build",
     "build:packages": "pnpm -r --filter \"./packages/**\" build",
-    "dev": "pnpm build:packages && pnpm -r --parallel --filter @specly/api --filter @specly/web dev",
-    "dev:api": "pnpm --filter @specly/api dev",
-    "dev:web": "pnpm --filter @specly/web dev",
-    "specly": "node --conditions=source --import tsx apps/cli/src/index.ts",
+    "dev": "pnpm build:packages && pnpm -r --parallel --filter @specferry/api --filter @specferry/web dev",
+    "dev:api": "pnpm --filter @specferry/api dev",
+    "dev:web": "pnpm --filter @specferry/web dev",
+    "specferry": "node --conditions=source --import tsx apps/cli/src/index.ts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "pnpm -r --filter \"./packages/**\" --filter specly --filter @specly/api typecheck && pnpm --filter @specly/web typecheck",
+    "typecheck": "pnpm -r --filter \"./packages/**\" --filter specferry --filter @specferry/api typecheck && pnpm --filter @specferry/web typecheck",
     "lint": "pnpm -r lint",
     "clean": "pnpm -r exec rm -rf dist .next .turbo"
   },

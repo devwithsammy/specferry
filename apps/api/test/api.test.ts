@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import request from "supertest";
 import { beforeEach, describe, expect, it } from "vitest";
-import { CONVERSION_STAGES, ERROR_CODES, HTTP_METHODS, OUTPUT_FORMATS, Specly, type DocumentFetcher } from "@specly/core";
+import { CONVERSION_STAGES, ERROR_CODES, HTTP_METHODS, OUTPUT_FORMATS, Specferry, type DocumentFetcher } from "@specferry/core";
 import { createApp } from "../src/app";
 import { swaggerSpec } from "../src/docs";
 import { loadEnv } from "../src/config/env";
@@ -30,13 +30,13 @@ function fakeInternet(): DocumentFetcher & { calls: string[] } {
 
 const env = loadEnv({ NODE_ENV: "test", CORS_ORIGINS: "http://localhost:3000", RATE_LIMIT_CONVERSION: "1000", RATE_LIMIT_GLOBAL: "1000" });
 
-describe("Specly API", () => {
+describe("Specferry API", () => {
   let internet: ReturnType<typeof fakeInternet>;
   let app: ReturnType<typeof createApp>;
 
   beforeEach(() => {
     internet = fakeInternet();
-    app = createApp({ env, specly: new Specly({ fetcher: internet, allowFileSources: false }) });
+    app = createApp({ env, specferry: new Specferry({ fetcher: internet, allowFileSources: false }) });
   });
 
   it("reports health with security headers and a request id", async () => {
@@ -121,7 +121,7 @@ describe("Specly API", () => {
       .expect(200);
     expect(res.headers["content-type"]).toMatch(/application\/json/);
     expect(res.headers["content-disposition"]).toContain('filename="swagger-petstore.postman_collection.json"');
-    expect(res.headers["x-specly-endpoints"]).toBe("10");
+    expect(res.headers["x-specferry-endpoints"]).toBe("10");
     expect(validatePostman(res.body).valid).toBe(true);
   });
 
@@ -144,7 +144,7 @@ describe("Specly API", () => {
         .post("/api/v1/collections/generate")
         .send({ source: { type: "document", content: petstore }, formats: ["postman", "bruno"], options: { collectionName: "Pets" } }),
     ).expect(200);
-    expect(both.headers["content-disposition"]).toContain("pets-specly.zip");
+    expect(both.headers["content-disposition"]).toContain("pets-specferry.zip");
     const files = Object.keys(unzip(new Uint8Array(both.body)));
     expect(files).toContain("postman/pets.postman_collection.json");
     expect(files).toContain("bruno/Pets/bruno.json");
@@ -155,7 +155,7 @@ describe("Specly API", () => {
       .post("/api/v1/collections/generate")
       .send({ source: { type: "document", content: petstore }, formats: ["postman"], options: { endpointIds: ["get /pet/{petId}", "delete /pet/{petId}"] } })
       .expect(200);
-    expect(res.headers["x-specly-endpoints"]).toBe("2");
+    expect(res.headers["x-specferry-endpoints"]).toBe("2");
   });
 
   it("caches loaded specifications between analyze and generate", async () => {
@@ -202,13 +202,13 @@ describe("Specly API", () => {
 
   it("returns 404 JSON for unknown routes and 413 for oversized bodies", async () => {
     expect((await request(app).get("/api/v1/nope").expect(404)).body.error.code).toBe("NOT_FOUND");
-    const small = createApp({ env: { ...env, BODY_LIMIT: "1kb" }, specly: new Specly({ fetcher: internet }) });
+    const small = createApp({ env: { ...env, BODY_LIMIT: "1kb" }, specferry: new Specferry({ fetcher: internet }) });
     const res = await request(small).post("/api/v1/specifications/analyze").send({ source: { type: "document", content: petstore } }).expect(413);
     expect(res.body.error.code).toBe("PAYLOAD_TOO_LARGE");
   });
 
   it("rate limits conversion routes", async () => {
-    const limited = createApp({ env: { ...env, RATE_LIMIT_CONVERSION: 2 }, specly: new Specly({ fetcher: internet }) });
+    const limited = createApp({ env: { ...env, RATE_LIMIT_CONVERSION: 2 }, specferry: new Specferry({ fetcher: internet }) });
     const send = () => request(limited).post("/api/v1/collections/preview").send({ source: { type: "document", content: petstore } });
     await send().expect(200);
     await send().expect(200);
@@ -229,7 +229,7 @@ describe("hosted engine SSRF protection", () => {
   ])("refuses %s with a CLI hint", async (url) => {
     const res = await request(app).post("/api/v1/specifications/analyze").send({ source: { type: "url", url } }).expect(422);
     expect(res.body.error.code).toBe("BLOCKED_ADDRESS");
-    expect(res.body.error.hint).toMatch(/npx specly convert/);
+    expect(res.body.error.hint).toMatch(/npx specferry convert/);
   });
 
   it("does not resolve external file refs from pasted documents", async () => {
@@ -246,7 +246,7 @@ describe("hosted engine SSRF protection", () => {
 });
 
 describe("API docs", () => {
-  const app = createApp({ env, specly: new Specly({ fetcher: fakeInternet(), allowFileSources: false }) });
+  const app = createApp({ env, specferry: new Specferry({ fetcher: fakeInternet(), allowFileSources: false }) });
 
   const spec = swaggerSpec as { openapi: string; paths: Record<string, unknown>; components: { schemas: Record<string, any> } };
 

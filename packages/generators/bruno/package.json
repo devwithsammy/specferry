@@ -1,7 +1,7 @@
 {
-  "name": "@specly/generator-bruno",
+  "name": "@specferry/generator-bruno",
   "version": "0.1.0",
-  "description": "Generates Bruno collections (bruno.json, .bru files, environments) from a Specly ApiDefinition.",
+  "description": "Generates Bruno collections (bruno.json, .bru files, environments) from a Specferry ApiDefinition.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -24,10 +24,10 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@specly/shared": "workspace:*"
+    "@specferry/shared": "workspace:*"
   },
   "devDependencies": {
-    "@specly/config": "workspace:*",
+    "@specferry/config": "workspace:*",
     "@usebruno/lang": "^0.42.0"
   }
 }

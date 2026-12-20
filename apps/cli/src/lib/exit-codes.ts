@@ -1,4 +1,4 @@
-import { ERROR_CODES, type ErrorCode } from "@specly/core";
+import { ERROR_CODES, type ErrorCode } from "@specferry/core";
 
 /** Process exit codes, stable for CI pipelines. */
 export const EXIT = {

@@ -1,4 +1,4 @@
-// Shared tsup preset for Specly library packages.
+// Shared tsup preset for Specferry library packages.
 // Each library ships ESM + CJS builds with type declarations so it can be
 // consumed from any Node.js project (scripts, VS Code extensions, servers).
 export function libraryConfig(overrides = {}) {

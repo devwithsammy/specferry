@@ -1,11 +1,11 @@
-# Specly web app
+# Specferry web app
 
-Next.js (App Router) frontend for Specly. It contains **no conversion logic**: it talks to the Specly API over HTTP and imports only types and Zod schemas from `@specly/shared`.
+Next.js (App Router) frontend for Specferry. It contains **no conversion logic**: it talks to the Specferry API over HTTP and imports only types and Zod schemas from `@specferry/shared`.
 
 ```bash
 cp .env.example .env.local          # NEXT_PUBLIC_API_URL=http://localhost:4000
-pnpm --filter @specly/shared build  # once
-pnpm --filter @specly/web dev       # http://localhost:3000
+pnpm --filter @specferry/shared build  # once
+pnpm --filter @specferry/web dev       # http://localhost:3000
 ```
 
 ## Flow

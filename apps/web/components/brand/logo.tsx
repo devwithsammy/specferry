@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Specly mark: an opening brace (the spec) resolving into three stacked
+ * Specferry mark: an opening brace (the spec) resolving into three stacked
  * request lines (the collection). Drawn as one stroke family so it reads at 16px.
  */
 export function LogoMark({ className }: { className?: string }) {
@@ -24,7 +24,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <LogoMark />
-      <span className="font-display text-[21px] font-semibold tracking-[-0.01em] text-ink">Specly</span>
+      <span className="font-display text-[21px] font-semibold tracking-[-0.01em] text-ink">Specferry</span>
     </span>
   );
 }

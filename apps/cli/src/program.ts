@@ -1,6 +1,6 @@
 import chalk from "chalk";
 import { Command, CommanderError } from "commander";
-import { SPECLY_VERSION, isSpeclyError, loadSpecificationForDiscovery } from "./lib/core-bridge";
+import { SPECFERRY_VERSION, isSpecferryError, loadSpecificationForDiscovery } from "./lib/core-bridge";
 import { CliError, EXIT, exitCodeFor } from "./lib/exit-codes";
 import { createEngine } from "./lib/engine";
 import { banner, createUi, dim } from "./lib/ui";
@@ -10,14 +10,14 @@ import { registerConvert } from "./commands/convert";
 export function createProgram(): Command {
   const program = new Command();
   program
-    .name("specly")
+    .name("specferry")
     .description("From API specs to ready-to-use collections.\nConvert Swagger/OpenAPI documentation into Postman and Bruno collections - locally.")
-    .version(SPECLY_VERSION, "-v, --version")
+    .version(SPECFERRY_VERSION, "-v, --version")
     .showHelpAfterError("(run with --help for usage)")
     .configureOutput({ outputError: (str, write) => write(chalk.red(str)) });
 
-  registerConvert(program, SPECLY_VERSION);
-  registerAnalyze(program, SPECLY_VERSION);
+  registerConvert(program, SPECFERRY_VERSION);
+  registerAnalyze(program, SPECFERRY_VERSION);
 
   program
     .command("discover")
@@ -28,7 +28,7 @@ export function createProgram(): Command {
     .option("--strict-network", "refuse private/local network addresses")
     .action(async (url: string, flags: { json?: boolean; header?: string[]; strictNetwork?: boolean }) => {
       const ui = createUi(flags);
-      banner(ui, SPECLY_VERSION);
+      banner(ui, SPECFERRY_VERSION);
       const engine = createEngine(flags);
       const loaded = await loadSpecificationForDiscovery(engine, url, (e) => ui.progress(e));
       if (flags.json) {
@@ -44,7 +44,7 @@ export function createProgram(): Command {
         for (const candidate of loaded.discovery.candidates) ui.log(`    ${dim("·")} ${candidate.name ?? ""} ${candidate.url}`);
       }
       ui.log();
-      // Machine-friendly line on stdout so `$(specly discover …)` works in scripts.
+      // Machine-friendly line on stdout so `$(specferry discover …)` works in scripts.
       if (!process.stdout.isTTY && loaded.discovery.specUrl) process.stdout.write(`${loaded.discovery.specUrl}\n`);
     });
 
@@ -71,9 +71,9 @@ export async function run(argv: string[]): Promise<number> {
       write();
       return error.exitCode;
     }
-    if (isSpeclyError(error)) {
+    if (isSpecferryError(error)) {
       write(`  ${chalk.red("✖")} ${error.message}`);
-      if (error.hint) write(`  ${dim(error.hint.replace("Run the Specly CLI on your machine instead: npx specly convert <url>", "Remove --strict-network to allow local addresses."))}`);
+      if (error.hint) write(`  ${dim(error.hint.replace("Run the Specferry CLI on your machine instead: npx specferry convert <url>", "Remove --strict-network to allow local addresses."))}`);
       const tried = (error.details as { tried?: string[] } | undefined)?.tried;
       if (tried?.length) {
         write(`  ${dim("Tried:")}`);

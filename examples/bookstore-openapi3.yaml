@@ -3,7 +3,7 @@ info:
   title: Bookstore API
   version: 2.4.0
   description: |
-    A realistic OpenAPI 3.0 example used by Specly's tests and docs.
+    A realistic OpenAPI 3.0 example used by Specferry's tests and docs.
     Covers tags, shared parameters, bearer + API key auth, request/response
     examples, multipart uploads, deprecated operations and recursive schemas.
   contact:

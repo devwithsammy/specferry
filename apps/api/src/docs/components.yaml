@@ -1,6 +1,6 @@
-# Shared OpenAPI components for the Specly API.
+# Shared OpenAPI components for the Specferry API.
 # Picked up by swagger-jsdoc together with the @openapi blocks in src/routes.
-# Mirrors the Zod schemas in @specly/shared and the controller response shapes.
+# Mirrors the Zod schemas in @specferry/shared and the controller response shapes.
 
 components:
   headers:
@@ -57,7 +57,7 @@ components:
                 error:
                   code: BLOCKED_ADDRESS
                   message: This address is not allowed.
-                  hint: Use the Specly CLI for specs served on localhost or a private network.
+                  hint: Use the Specferry CLI for specs served on localhost or a private network.
                   details:
                     reason: private
             parse:

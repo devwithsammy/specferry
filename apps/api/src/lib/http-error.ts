@@ -1,4 +1,4 @@
-import { ERROR_CODES, type ErrorCode } from "@specly/core";
+import { ERROR_CODES, type ErrorCode } from "@specferry/core";
 
 /** Maps engine error codes to HTTP statuses. */
 export const STATUS_BY_CODE: Record<ErrorCode, number> = {

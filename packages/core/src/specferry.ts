@@ -5,14 +5,14 @@ import {
   loadSpecification,
   type DocumentFetcher,
   type NetworkPolicy,
-} from "@specly/openapi";
-import { generateBrunoCollection } from "@specly/generator-bruno";
-import { generatePostmanCollection } from "@specly/generator-postman";
+} from "@specferry/openapi";
+import { generateBrunoCollection } from "@specferry/generator-bruno";
+import { generatePostmanCollection } from "@specferry/generator-postman";
 import {
   ERROR_CODES,
   MIME_TYPES,
   OUTPUT_FORMATS,
-  SpeclyError,
+  SpecferryError,
   isHttpUrl,
   safeFileName,
   slugify,
@@ -28,12 +28,12 @@ import {
   type ResolvedConversionOptions,
   type SpecificationInput,
   type SpecificationSource,
-} from "@specly/shared";
+} from "@specferry/shared";
 import { createZip, toBytes } from "./archive";
 import { resolveOptions } from "./options";
 import { computeStatistics, onlyService, selectEndpoints } from "./pipeline";
 
-export interface SpeclyEngineOptions {
+export interface SpecferryEngineOptions {
   /**
    * Network policy for fetching specs and external `$ref`s.
    * Defaults to `{ allowPrivateNetworks: false }` (SSRF-safe). Tools running
@@ -68,15 +68,15 @@ export interface LoadedApi {
 export function normalizeSource(input: SpecificationInput): SpecificationSource {
   if (typeof input !== "string") {
     if (!input || typeof input !== "object" || !("type" in input)) {
-      throw new SpeclyError(ERROR_CODES.INVALID_SOURCE, "A specification source is required.");
+      throw new SpecferryError(ERROR_CODES.INVALID_SOURCE, "A specification source is required.");
     }
     return input;
   }
   const value = input.trim();
-  if (!value) throw new SpeclyError(ERROR_CODES.INVALID_SOURCE, "A specification source is required.");
+  if (!value) throw new SpecferryError(ERROR_CODES.INVALID_SOURCE, "A specification source is required.");
   if (isHttpUrl(value)) return { type: "url", url: value };
   if (/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) {
-    throw new SpeclyError(ERROR_CODES.UNSUPPORTED_PROTOCOL, `Unsupported URL "${value}". Use http(s) URLs or local file paths.`);
+    throw new SpecferryError(ERROR_CODES.UNSUPPORTED_PROTOCOL, `Unsupported URL "${value}". Use http(s) URLs or local file paths.`);
   }
   return { type: "file", path: value };
 }
@@ -90,28 +90,28 @@ function emit(listener: ProgressListener | undefined, event: ProgressEvent) {
 }
 
 /**
- * The Specly conversion engine.
+ * The Specferry conversion engine.
  *
  * ```ts
- * const specly = new Specly();
- * const analysis = await specly.analyze({ source: "https://api.example.com/openapi.json" });
- * const result = await specly.generate({ source: "./openapi.yaml", formats: ["postman", "bruno"] });
+ * const specferry = new Specferry();
+ * const analysis = await specferry.analyze({ source: "https://api.example.com/openapi.json" });
+ * const result = await specferry.generate({ source: "./openapi.yaml", formats: ["postman", "bruno"] });
  * ```
  */
-export class Specly {
+export class Specferry {
   private readonly fetcher: DocumentFetcher;
   private readonly allowFileSources: boolean;
   private readonly resolveExternalRefs: boolean;
 
-  constructor(options: SpeclyEngineOptions = {}) {
+  constructor(options: SpecferryEngineOptions = {}) {
     this.fetcher = options.fetcher ?? createHttpFetcher({ allowPrivateNetworks: false, ...options.network });
     this.allowFileSources = options.allowFileSources ?? true;
     this.resolveExternalRefs = options.resolveExternalRefs ?? true;
   }
 
   /** One-shot conversion with default engine settings. */
-  static convert(input: GenerateInput, engineOptions?: SpeclyEngineOptions): Promise<ConversionResult> {
-    return new Specly(engineOptions).generate(input);
+  static convert(input: GenerateInput, engineOptions?: SpecferryEngineOptions): Promise<ConversionResult> {
+    return new Specferry(engineOptions).generate(input);
   }
 
   /** Discovers, fetches, parses, resolves and extracts a specification. */
@@ -196,15 +196,15 @@ export class Specly {
   ): ConversionResult {
     const resolved = resolveOptions(options as ConversionOptions);
     const unique = [...new Set(formats)];
-    if (!unique.length) throw new SpeclyError(ERROR_CODES.INVALID_OPTIONS, "Select at least one output format.");
+    if (!unique.length) throw new SpecferryError(ERROR_CODES.INVALID_OPTIONS, "Select at least one output format.");
     for (const format of unique) {
-      if (!OUTPUT_FORMATS.includes(format)) throw new SpeclyError(ERROR_CODES.INVALID_OPTIONS, `Unknown format "${format}". Use one of: ${OUTPUT_FORMATS.join(", ")}.`);
+      if (!OUTPUT_FORMATS.includes(format)) throw new SpecferryError(ERROR_CODES.INVALID_OPTIONS, `Unknown format "${format}". Use one of: ${OUTPUT_FORMATS.join(", ")}.`);
     }
 
     const analysis = this.analyzeLoaded(loaded, resolved, onProgress);
     const api = analysis.api;
     if (!api.endpoints.length) {
-      throw new SpeclyError(
+      throw new SpecferryError(
         ERROR_CODES.NO_ENDPOINTS,
         loaded.api.endpoints.length ? "No endpoints match the selected filters." : "The specification does not define any endpoints.",
         { hint: loaded.api.endpoints.length ? "Select at least one endpoint, service or method." : undefined },
@@ -216,8 +216,8 @@ export class Specly {
     try {
       for (const format of unique) artifacts.push(...this.render(format, api, resolved));
     } catch (error) {
-      if (error instanceof SpeclyError) throw error;
-      throw new SpeclyError(ERROR_CODES.GENERATION_FAILED, `Failed to generate ${unique.join("/")} output: ${(error as Error).message}`, { cause: error });
+      if (error instanceof SpecferryError) throw error;
+      throw new SpecferryError(ERROR_CODES.GENERATION_FAILED, `Failed to generate ${unique.join("/")} output: ${(error as Error).message}`, { cause: error });
     }
     emit(onProgress, {
       stage: "generating",

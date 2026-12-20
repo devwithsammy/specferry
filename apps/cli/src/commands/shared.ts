@@ -1,5 +1,5 @@
 import chalk from "chalk";
-import type { ConversionWarning } from "@specly/core";
+import type { ConversionWarning } from "@specferry/core";
 import { dim, type Ui } from "../lib/ui";
 
 export function printWarnings(ui: Ui, warnings: ConversionWarning[], limit = 6) {

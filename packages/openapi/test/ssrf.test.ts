@@ -1,7 +1,7 @@
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { assertFetchableUrl, blockedAddressReason, createHttpFetcher, guardedLookup } from "@specly/openapi";
+import { assertFetchableUrl, blockedAddressReason, createHttpFetcher, guardedLookup } from "@specferry/openapi";
 
 describe("address policy", () => {
   it.each([
@@ -104,7 +104,7 @@ describe("HTTP fetcher", () => {
     // `localhost` resolves via the system resolver to a loopback address; the
     // connect-time lookup hook must refuse it even when the name check is bypassed.
     const result = await new Promise<NodeJS.ErrnoException | null>((resolve) => guardedLookup("localhost", { all: true }, (err) => resolve(err)));
-    expect(result?.code).toBe("ESPECLYBLOCKED");
+    expect(result?.code).toBe("ESPECFERRYBLOCKED");
   });
 
   it("fetches local servers when private networks are allowed (CLI mode)", async () => {

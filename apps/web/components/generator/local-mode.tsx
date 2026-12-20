@@ -21,7 +21,7 @@ export function LocalMode({ url, command, reason }: { url: string; command: stri
             <p className="mt-1 max-w-[62ch] text-sm text-graphite">
               {reason ?? (
                 <>
-                  <span className="font-mono text-ink">{new URL(url).host}</span> is on your local network, so our servers can't reach it. The Specly CLI runs the same
+                  <span className="font-mono text-ink">{new URL(url).host}</span> is on your local network, so our servers can't reach it. The Specferry CLI runs the same
                   engine locally and writes the collections straight to disk.
                 </>
               )}

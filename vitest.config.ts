@@ -7,11 +7,11 @@ const r = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 export default defineConfig({
   resolve: {
     alias: {
-      "@specly/shared": r("./packages/shared/src/index.ts"),
-      "@specly/openapi": r("./packages/openapi/src/index.ts"),
-      "@specly/generator-postman": r("./packages/generators/postman/src/index.ts"),
-      "@specly/generator-bruno": r("./packages/generators/bruno/src/index.ts"),
-      "@specly/core": r("./packages/core/src/index.ts"),
+      "@specferry/shared": r("./packages/shared/src/index.ts"),
+      "@specferry/openapi": r("./packages/openapi/src/index.ts"),
+      "@specferry/generator-postman": r("./packages/generators/postman/src/index.ts"),
+      "@specferry/generator-bruno": r("./packages/generators/bruno/src/index.ts"),
+      "@specferry/core": r("./packages/core/src/index.ts"),
     },
   },
   test: {

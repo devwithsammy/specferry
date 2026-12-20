@@ -1,5 +1,5 @@
 import type { ErrorRequestHandler, RequestHandler } from "express";
-import { isSpeclyError } from "@specly/core";
+import { isSpecferryError } from "@specferry/core";
 import { HttpError, STATUS_BY_CODE } from "../lib/http-error";
 
 export interface ErrorBody {
@@ -8,7 +8,7 @@ export interface ErrorBody {
 
 /** Converts any thrown value into a JSON error body and HTTP status. */
 export function toErrorResponse(error: unknown, requestId?: string): { status: number; body: ErrorBody } {
-  if (isSpeclyError(error)) {
+  if (isSpecferryError(error)) {
     const details = error.code === "BLOCKED_ADDRESS" ? { reason: error.details?.reason } : error.details;
     return {
       status: STATUS_BY_CODE[error.code] ?? 500,

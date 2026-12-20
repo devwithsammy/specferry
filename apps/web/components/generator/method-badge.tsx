@@ -1,4 +1,4 @@
-import type { HttpMethod } from "@specly/shared";
+import type { HttpMethod } from "@specferry/shared";
 import { METHOD_STYLE } from "@/lib/methods";
 import { cn } from "@/lib/utils";
 

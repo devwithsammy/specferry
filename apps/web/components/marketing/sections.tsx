@@ -2,8 +2,8 @@ import { CopyButton } from "@/components/ui/copy-button";
 
 const STEPS = [
   {
-    title: "Point Specly at your docs",
-    body: "Paste a Swagger UI page, a Redoc page or a raw JSON/YAML link. Specly reads the page's configuration (without running its scripts) to find the real spec.",
+    title: "Point Specferry at your docs",
+    body: "Paste a Swagger UI page, a Redoc page or a raw JSON/YAML link. Specferry reads the page's configuration (without running its scripts) to find the real spec.",
   },
   {
     title: "Review what it found",
@@ -57,25 +57,25 @@ export function CliSection() {
           Your API runs on localhost. So does the CLI.
         </h2>
         <p className="text-graphite">
-          A hosted service can't see <code className="text-[13px] text-ink">localhost:4004</code>, and it shouldn't. The Specly CLI runs the same conversion engine on your
+          A hosted service can't see <code className="text-[13px] text-ink">localhost:4004</code>, and it shouldn't. The Specferry CLI runs the same conversion engine on your
           machine, so docs from a dev server, a VPN or a private network convert just like public ones.
         </p>
         <p className="text-sm text-graphite">Works in CI too: non-interactive, JSON output, meaningful exit codes.</p>
       </div>
       <ul className="space-y-4">
-        <Command note="Convert a dev server's Swagger UI into both formats" command="npx specly convert http://localhost:4004/api/docs/ --format both" />
-        <Command note="Convert a local file into a Bruno collection" command="npx specly convert ./openapi.yaml --format bruno --output ./collections" />
-        <Command note="Inspect an API without writing files" command="npx specly analyze ./openapi.json --list" />
-        <Command note="Install it globally" command="npm install -g specly" />
+        <Command note="Convert a dev server's Swagger UI into both formats" command="npx specferry convert http://localhost:4004/api/docs/ --format both" />
+        <Command note="Convert a local file into a Bruno collection" command="npx specferry convert ./openapi.yaml --format bruno --output ./collections" />
+        <Command note="Inspect an API without writing files" command="npx specferry analyze ./openapi.json --list" />
+        <Command note="Install it globally" command="npm install -g specferry" />
       </ul>
     </section>
   );
 }
 
-const ENGINE_SNIPPET = `import { Specly } from "@specly/core";
+const ENGINE_SNIPPET = `import { Specferry } from "@specferry/core";
 
-const specly = new Specly();
-const result = await specly.generate({
+const specferry = new Specferry();
+const result = await specferry.generate({
   source: "https://api.example.com/openapi.json",
   formats: ["postman", "bruno"],
   options: { groupBy: "tag", includeDeprecated: false },
@@ -93,7 +93,7 @@ export function EngineSection() {
           One engine, wherever you need it.
         </h2>
         <p className="text-graphite">
-          This site, the API and the CLI all call the same package. Import <code className="text-[13px] text-ink">@specly/core</code> into a script, a build step or an
+          This site, the API and the CLI all call the same package. Import <code className="text-[13px] text-ink">@specferry/core</code> into a script, a build step or an
           editor extension and get the same collections.
         </p>
       </div>
@@ -112,7 +112,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-rule">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-graphite sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p>Specly. From API specs to ready-to-use collections.</p>
+        <p>Specferry. From API specs to ready-to-use collections.</p>
         <p>Specifications are processed in memory and never stored.</p>
       </div>
     </footer>

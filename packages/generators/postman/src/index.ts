@@ -18,7 +18,7 @@ import {
   type EndpointDefinition,
   type MediaContent,
   type ResolvedConversionOptions,
-} from "@specly/shared";
+} from "@specferry/shared";
 import type {
   PostmanAuth,
   PostmanBody,

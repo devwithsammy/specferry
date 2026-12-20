@@ -1,4 +1,4 @@
 {
-  "extends": "@specly/config/tsconfig.library.json",
+  "extends": "@specferry/config/tsconfig.library.json",
   "include": ["src"]
 }

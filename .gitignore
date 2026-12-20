@@ -12,6 +12,6 @@ coverage/
 npm-debug.log*
 pnpm-debug.log*
 collections/
-specly-output/
+specferry-output/
 .vercel
 next-env.d.ts

@@ -3,7 +3,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { AlertTriangle, ChevronRight, Download, LoaderCircle, RotateCcw } from "lucide-react";
 import { useState } from "react";
-import { formatBytes, type HttpMethod, type OutputFormat } from "@specly/shared";
+import { formatBytes, type HttpMethod, type OutputFormat } from "@specferry/shared";
 import { Button } from "@/components/ui/button";
 import { ApiError, generateCollections, saveFile, type Analysis } from "@/lib/api";
 import { METHOD_ORDER, METHOD_STYLE } from "@/lib/methods";

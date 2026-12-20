@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import {
-  Specly,
+  Specferry,
   bundleArtifacts,
   type AnalysisResult,
   type CollectionArtifact,
@@ -12,7 +12,7 @@ import {
   type OutputFormat,
   type ProgressListener,
   type SpecificationSource,
-} from "@specly/core";
+} from "@specferry/core";
 import type { AnalysisCacheRepository } from "../repositories/analysis-cache.repository";
 
 type RemoteSource = Extract<SpecificationSource, { type: "url" } | { type: "document" }>;
@@ -57,7 +57,7 @@ function summarize(endpoint: EndpointDefinition): EndpointSummary {
 
 export class ConversionService {
   constructor(
-    private readonly specly: Specly,
+    private readonly specferry: Specferry,
     private readonly cache: AnalysisCacheRepository,
   ) {}
 
@@ -77,7 +77,7 @@ export class ConversionService {
       onProgress?.({ stage: "extracting", status: "completed", message: `Extracted ${cached.api.endpoints.length} endpoints`, detail: { cached: true } });
       return cached;
     }
-    const loaded = await this.specly.load(source, onProgress);
+    const loaded = await this.specferry.load(source, onProgress);
     this.cache.set(key, loaded);
     return loaded;
   }
@@ -94,7 +94,7 @@ export class ConversionService {
 
   async analyze(source: RemoteSource, options: ConversionOptions = {}, onProgress?: ProgressListener): Promise<AnalysisResponse> {
     const loaded = await this.load(source, onProgress);
-    const { api, ...analysis } = this.specly.analyzeLoaded(loaded, options, onProgress);
+    const { api, ...analysis } = this.specferry.analyzeLoaded(loaded, options, onProgress);
     return {
       ...analysis,
       servers: api.servers,
@@ -110,7 +110,7 @@ export class ConversionService {
     options: ConversionOptions = {},
   ): Promise<{ result: ConversionResult; download: CollectionArtifact }> {
     const loaded = await this.load(source);
-    const result = this.specly.generateLoaded(loaded, formats, options);
+    const result = this.specferry.generateLoaded(loaded, formats, options);
     // A single artifact is served as-is; several are bundled into one ZIP.
     const download = result.artifacts.length === 1 ? result.artifacts[0]! : bundleArtifacts(result.artifacts, options.collectionName ?? result.metadata.title);
     return { result, download };

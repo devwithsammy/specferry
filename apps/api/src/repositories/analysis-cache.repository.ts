@@ -1,4 +1,4 @@
-import type { LoadedApi } from "@specly/core";
+import type { LoadedApi } from "@specferry/core";
 
 interface Entry {
   value: LoadedApi;

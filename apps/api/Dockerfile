@@ -6,9 +6,9 @@ WORKDIR /repo
 FROM base AS build
 COPY . .
 RUN pnpm install --frozen-lockfile=false
-RUN pnpm --filter "./packages/**" build && pnpm --filter @specly/api build
+RUN pnpm --filter "./packages/**" build && pnpm --filter @specferry/api build
 # swagger-jsdoc builds the API docs from the route annotations at startup, so ship those sources too.
-RUN pnpm --filter @specly/api deploy --prod --legacy /out && cp -r apps/api/dist /out/dist \
+RUN pnpm --filter @specferry/api deploy --prod --legacy /out && cp -r apps/api/dist /out/dist \
     && mkdir -p /out/src && cp -r apps/api/src/routes apps/api/src/docs /out/src/
 
 FROM node:22-alpine AS runtime

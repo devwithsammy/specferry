@@ -1,4 +1,4 @@
-/** Minimal typings for the subset of Postman Collection v2.1 that Specly emits. */
+/** Minimal typings for the subset of Postman Collection v2.1 that Specferry emits. */
 
 export interface PostmanKeyValue {
   key: string;

@@ -6,7 +6,7 @@ export function SiteHeader() {
   return (
     <header className="border-b border-rule">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <Link href="/" aria-label="Specly home" className="rounded-md">
+        <Link href="/" aria-label="Specferry home" className="rounded-md">
           <Logo />
         </Link>
         <nav className="flex items-center gap-1 text-sm">

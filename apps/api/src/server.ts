@@ -7,7 +7,7 @@ const logger = createLogger(env);
 const app = createApp({ env, logger });
 
 const server = app.listen(env.PORT, () => {
-  logger.info({ port: env.PORT, corsOrigins: env.corsOrigins, allowPrivateNetworks: env.ALLOW_PRIVATE_NETWORKS }, "Specly API listening");
+  logger.info({ port: env.PORT, corsOrigins: env.corsOrigins, allowPrivateNetworks: env.ALLOW_PRIVATE_NETWORKS }, "Specferry API listening");
   if (env.ALLOW_PRIVATE_NETWORKS) logger.warn("ALLOW_PRIVATE_NETWORKS is enabled: SSRF protection is relaxed. Never enable this on a public deployment.");
 });
 

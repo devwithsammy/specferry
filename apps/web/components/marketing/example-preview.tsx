@@ -1,5 +1,5 @@
 import { ChevronDown, FileText, Folder } from "lucide-react";
-import type { HttpMethod } from "@specly/shared";
+import type { HttpMethod } from "@specferry/shared";
 import { MethodBadge } from "@/components/generator/method-badge";
 
 const SPEC = `paths:

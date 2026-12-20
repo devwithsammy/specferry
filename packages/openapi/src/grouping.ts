@@ -1,4 +1,4 @@
-import { slugify, type EndpointDefinition, type GroupBy, type ServiceDefinition } from "@specly/shared";
+import { slugify, type EndpointDefinition, type GroupBy, type ServiceDefinition } from "@specferry/shared";
 
 export const DEFAULT_SERVICE = "Default";
 export const ALL_ENDPOINTS_SERVICE = "Endpoints";
