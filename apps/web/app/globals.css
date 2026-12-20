@@ -4,49 +4,50 @@
 
 /*
  * Specly design tokens.
- * Light theme "Drafting": cool paper, graphite ink, a single cobalt accent.
- * Dark theme "Blueprint": deep navy paper with lifted cobalt.
+ * Light theme "Drafting": clean neutral paper, charcoal ink, a single emerald accent.
+ * Dark theme "Night Shift": near-black paper with bright mint-emerald.
+ * (Accent tokens keep the legacy `cobalt` name so components don't need touching.)
  */
 :root {
-  --paper: #f5f7fa;
+  --paper: #f7f7f5;
   --surface: #ffffff;
-  --sunken: #edf0f5;
-  --rule: #d9dee7;
-  --rule-strong: #c3cad6;
-  --ink: #121722;
-  --graphite: #586174;
-  --faint: #8a93a5;
-  --cobalt: #2b54e6;
-  --cobalt-ink: #1d3fb8;
-  --cobalt-wash: #e7edff;
+  --sunken: #efefec;
+  --rule: #dfe0dc;
+  --rule-strong: #c7c9c4;
+  --ink: #15181a;
+  --graphite: #454b51;
+  --faint: #6b7178;
+  --cobalt: #057a52;
+  --cobalt-ink: #035c3d;
+  --cobalt-wash: #e3f5ec;
   --on-cobalt: #ffffff;
-  --verdigris: #0e8a76;
+  --verdigris: #0e7f86;
   --amber: #a86a12;
   --danger: #c2412f;
   --violet: #6b4fc8;
-  --grid: rgb(43 84 230 / 0.07);
-  --shadow: 0 1px 0 rgb(18 23 34 / 0.04), 0 8px 24px -12px rgb(18 23 34 / 0.18);
+  --grid: rgb(5 122 82 / 0.07);
+  --shadow: 0 1px 0 rgb(21 24 26 / 0.04), 0 8px 24px -12px rgb(21 24 26 / 0.18);
   color-scheme: light;
 }
 
 .dark {
-  --paper: #0c1422;
-  --surface: #111b2d;
-  --sunken: #0a1120;
-  --rule: #22304a;
-  --rule-strong: #2f4163;
-  --ink: #e5ebf5;
-  --graphite: #8c98ae;
-  --faint: #5f6c84;
-  --cobalt: #7a98ff;
-  --cobalt-ink: #a7baff;
-  --cobalt-wash: #18264a;
-  --on-cobalt: #0c1422;
-  --verdigris: #3cc7ae;
+  --paper: #111413;
+  --surface: #191d1b;
+  --sunken: #0c0f0e;
+  --rule: #2a302d;
+  --rule-strong: #3b433f;
+  --ink: #eceeec;
+  --graphite: #b5bbb8;
+  --faint: #8b928e;
+  --cobalt: #34d399;
+  --cobalt-ink: #7ee8bf;
+  --cobalt-wash: #10301f;
+  --on-cobalt: #0b1210;
+  --verdigris: #4fd1d9;
   --amber: #e2a94b;
   --danger: #ff8a78;
   --violet: #b49cff;
-  --grid: rgb(122 152 255 / 0.08);
+  --grid: rgb(52 211 153 / 0.07);
   --shadow: 0 1px 0 rgb(0 0 0 / 0.2), 0 12px 32px -16px rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }
