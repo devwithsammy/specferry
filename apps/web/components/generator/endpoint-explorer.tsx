@@ -34,7 +34,7 @@ export function EndpointExplorer({ analysis }: { analysis: Analysis }) {
   const allIds = analysis.endpoints.map((e) => e.id);
 
   return (
-    <div className="grid overflow-hidden rounded-lg border border-rule bg-surface lg:grid-cols-[240px_1fr]">
+    <div className="grid grid-cols-1 overflow-hidden rounded-lg border border-rule bg-surface lg:grid-cols-[240px_1fr]">
       {/* Service rail */}
       <aside className="border-b border-rule lg:border-r lg:border-b-0">
         <div className="flex items-center justify-between px-4 pt-4 pb-2">

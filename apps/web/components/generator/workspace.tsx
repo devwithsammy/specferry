@@ -20,7 +20,7 @@ export function Workspace({ values }: { values: GeneratorForm }) {
       {phase === "local" && localUrl && <LocalMode url={localUrl} command={cliCommand(localUrl, values)} />}
 
       {(phase === "analyzing" || phase === "error") && (
-        <div className="grid gap-6 rounded-lg border border-rule bg-surface p-5 shadow-panel sm:p-6 md:grid-cols-[minmax(0,320px)_1fr]">
+        <div className="grid grid-cols-1 gap-6 rounded-lg border border-rule bg-surface p-5 shadow-panel sm:p-6 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
           <div>
             <h2 className="mb-4 font-display text-xl font-semibold">{phase === "error" ? "Conversion stopped" : "Reading your API"}</h2>
             <ProgressStages stages={stages} include={ANALYSIS_STAGES} />

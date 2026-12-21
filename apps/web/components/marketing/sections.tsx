@@ -51,7 +51,7 @@ function Command({ command, note }: { command: string; note: string }) {
 
 export function CliSection() {
   return (
-    <section id="cli" aria-labelledby="cli-title" className="grid scroll-mt-20 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <section id="cli" aria-labelledby="cli-title" className="grid scroll-mt-20 grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <div className="max-w-md space-y-3">
         <h2 id="cli-title" className="font-display text-[32px] leading-[1.05] font-semibold tracking-[-0.01em]">
           Your API runs on localhost. So does the CLI.
@@ -87,7 +87,7 @@ for (const file of result.artifacts) {
 
 export function EngineSection() {
   return (
-    <section id="engine" aria-labelledby="engine-title" className="grid scroll-mt-20 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <section id="engine" aria-labelledby="engine-title" className="grid scroll-mt-20 grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <div className="max-w-md space-y-3">
         <h2 id="engine-title" className="font-display text-[32px] leading-[1.05] font-semibold tracking-[-0.01em]">
           One engine, wherever you need it.

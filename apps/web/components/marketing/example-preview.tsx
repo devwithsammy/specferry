@@ -47,7 +47,7 @@ const TREE: Array<{ folder: string; requests: Array<[HttpMethod, string]> }> = [
 /** What a converted spec looks like: the source on the left, the collection it becomes on the right. */
 export function ExamplePreview() {
   return (
-    <section aria-labelledby="preview-title" className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start">
+    <section aria-labelledby="preview-title" className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start">
       <div className="max-w-md space-y-3 lg:pt-4">
         <h2 id="preview-title" className="font-display text-[32px] leading-[1.05] font-semibold tracking-[-0.01em]">
           Every operation becomes a request you can send.
@@ -59,7 +59,7 @@ export function ExamplePreview() {
         <p className="text-sm text-graphite">Shown: the Bookstore example from the repository.</p>
       </div>
 
-      <div className="grid overflow-hidden rounded-lg border border-rule bg-surface shadow-panel md:grid-cols-2">
+      <div className="grid grid-cols-1 overflow-hidden rounded-lg border border-rule bg-surface shadow-panel md:grid-cols-2">
         <div className="border-b border-rule md:border-r md:border-b-0">
           <p className="border-b border-rule px-4 py-2 font-mono text-xs text-graphite">openapi.yaml</p>
           <pre className="scrollbar-thin max-h-[380px] overflow-auto p-4 text-[12px] leading-[1.7] text-graphite">{SPEC}</pre>
